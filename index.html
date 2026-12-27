@@ -1,882 +1,1181 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Pembukuan CV. Rahayu</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .glass-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(229, 231, 235, 0.8);
-        }
-        .menu-card {
-            transition: all 0.2s ease;
-        }
-        .menu-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV. Rahayu - Pembukuan Gilingan Padi</title>
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --primary-light: #2e7d32;
+      --accent: #f59e0b;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --info: #0284c7;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .header {
+      background: var(--primary); color: #fff; padding: 16px 20px;
+      border-radius: 12px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+    }
+    .header h1 { margin: 0; font-size: 1.25rem; }
+    .header small { opacity: 0.9; display: block; font-size: 0.8rem; }
+    .badge {
+      background: rgba(255,255,255,0.2); padding: 4px 10px;
+      border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+    }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--primary); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: #374151; }
+    input, select {
+      width: 100%; padding: 10px 12px; border: 1px solid #d1d5db;
+      border-radius: 8px; font-size: 0.95rem; background: #fff;
+    }
+    input:focus, select:focus { outline: 2px solid var(--primary-light); border-color: transparent; }
+    button {
+      padding: 10px 16px; border: none; border-radius: 8px; font-weight: 600;
+      cursor: pointer; font-size: 0.92rem; transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.9; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #e5e7eb; color: #1f2937; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 0.8rem; }
+    .btn-info { background: var(--info); color: #fff; padding: 6px 10px; font-size: 0.8rem; }
+    .btn-warning { background: var(--accent); color: #fff; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      background: #e5e7eb; color: #374151; border-radius: 8px; padding: 9px 14px;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { background: #f9fafb; font-weight: 700; color: #374151; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .neg { color: var(--danger); font-weight: 600; }
+    .pos { color: var(--primary); font-weight: 600; }
+
+    .alert {
+      padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 12px;
+    }
+    .alert-offline { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .alert-info { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+    .hidden { display: none !important; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal { background: #fff; border-radius: 12px; padding: 20px; width: 100%; max-width: 480px; }
+
+  /* ===== REDESAIN PROFESIONAL CV RAHAYU ===== */
+  :root{
+    --primary:#14532d;--primary-light:#16a34a;--accent:#d6a84f;
+    --bg:#f4f7f5;--card:#ffffff;--text:#17231c;--muted:#647469;
+    --border:#e3ebe5;--danger:#dc4545;--info:#2877a8;
+    --shadow:0 8px 28px rgba(20,55,35,.07);
+  }
+  body{
+    background:radial-gradient(ellipse at 10% 0%,#e5f1e8 0,transparent 34%),var(--bg);
+    color:var(--text);font-size:14px;line-height:1.55;
+  }
+  .container{max-width:1440px;padding:28px 30px 48px}
+  .header{
+    position:relative;overflow:hidden;min-height:126px;padding:26px 30px;
+    border-radius:20px;background:linear-gradient(115deg,#103d27 0%,#17613a 58%,#25804a 100%);
+    box-shadow:0 14px 32px rgba(17,75,42,.18);margin-bottom:22px;
+  }
+  .header:after{
+    content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(255,255,255,.12);
+    border-radius:50%;right:5%;top:-170px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025);
+  }
+  .header h1{font-size:clamp(1.2rem,2vw,1.75rem);font-weight:800;letter-spacing:-.035em}
+  .header small{font-size:.9rem;color:#d5eadb;margin-top:5px}
+  .header>div{position:relative;z-index:1}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.2);padding:7px 13px}
+  .card{
+    border:1px solid var(--border);border-radius:17px;padding:22px;
+    box-shadow:var(--shadow);margin-bottom:20px;transition:box-shadow .2s,border-color .2s;
+  }
+  .card h2{font-size:1.08rem;font-weight:800;color:#174b2d;letter-spacing:-.015em;margin-bottom:17px}
+  .card h2:before{content:"";display:inline-block;width:4px;height:18px;border-radius:4px;background:var(--accent);margin-right:10px;vertical-align:-3px}
+  .grid-2,.grid-3{gap:16px}
+  label{font-size:.8rem;font-weight:700;color:#425348;margin-bottom:7px}
+  input,select{
+    min-height:43px;padding:10px 13px;border:1px solid #d7e2d9;border-radius:10px;
+    color:#203328;background:#fbfdfb;transition:border-color .15s,box-shadow .15s;
+  }
+  input:hover,select:hover{border-color:#9fbea8}
+  input:focus,select:focus{outline:0;border-color:#269454;box-shadow:0 0 0 3px rgba(38,148,84,.13)}
+  button{border-radius:10px;padding:10px 16px;font-weight:700;transition:transform .15s,box-shadow .15s,background .15s}
+  button:not(:disabled):hover{opacity:1;transform:translateY(-1px);box-shadow:0 5px 12px rgba(20,55,35,.12)}
+  .btn-primary{background:linear-gradient(135deg,#176b3b,#20884d);box-shadow:0 4px 10px rgba(22,107,59,.16)}
+  .btn-secondary{background:#edf2ee;color:#34463a;border:1px solid #dce6de}
+  .btn-warning{background:#d99b24;color:#fff}
+  .tabs{
+    gap:9px;padding:7px;background:#e9f0eb;border:1px solid #dce7df;
+    border-radius:14px;width:max-content;max-width:100%;margin-bottom:20px;
+  }
+  .tab-btn{background:transparent;color:#506257;padding:10px 17px;border-radius:9px}
+  .tab-btn.active{background:#fff;color:#14532d;box-shadow:0 2px 9px rgba(22,60,36,.1)}
+  .table-wrap{border:1px solid var(--border);border-radius:12px;background:#fff}
+  table{font-size:.82rem;border-collapse:separate;border-spacing:0;min-width:760px}
+  th,td{padding:12px 13px;border-bottom:1px solid #edf1ee}
+  th{background:#f2f7f3;color:#405448;font-size:.74rem;text-transform:uppercase;letter-spacing:.045em}
+  thead th:first-child{border-top-left-radius:11px}
+  thead th:last-child{border-top-right-radius:11px}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#f8fbf8}
+  td strong{color:#264b34}
+  .num{font-variant-numeric:tabular-nums}
+  .pos{color:#168044}.neg{color:#d33c3c}
+  .alert{border-radius:12px;padding:13px 16px}
+  .alert-offline{background:#fff7e5;color:#895d0c;border-color:#f0d99f}
+  .alert-info{background:#edf7ff;color:#205d7e;border-color:#c9e4f4}
+  #loginView{
+    max-width:460px!important;margin:64px auto!important;padding:30px;
+    border-radius:22px;box-shadow:0 18px 50px rgba(20,55,35,.12);
+  }
+  #loginView h2{font-size:1.35rem}
+  #loginView h2:before{display:none}
+  #loginView:before{
+    content:"CR";display:grid;place-items:center;width:54px;height:54px;margin-bottom:18px;
+    color:#fff;font-size:1.1rem;font-weight:900;letter-spacing:.04em;border-radius:16px;
+    background:linear-gradient(135deg,#14532d,#299653);box-shadow:0 7px 16px rgba(20,83,45,.2)
+  }
+  #filterTahun{font-weight:700;color:#174b2d;background:#f7fbf8}
+  #formInputCard{border-top:4px solid #1d8549}
+  #btnSimpanTrx{min-width:190px}
+  .modal-backdrop{backdrop-filter:blur(5px);background:rgba(13,35,22,.48)}
+  .modal{max-width:620px;border-radius:18px;padding:25px;box-shadow:0 24px 70px rgba(0,0,0,.2)}
+  .hidden{display:none!important}
+  @media(max-width:700px){
+    .container{padding:14px 12px 32px}
+    .header{padding:21px 19px;border-radius:15px;min-height:unset}
+    .header>div:last-child{width:100%;justify-content:space-between}
+    .card{padding:17px;border-radius:14px}
+    .tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}
+    .tab-btn{padding:10px 8px;font-size:.82rem}
+    .grid-2,.grid-3{grid-template-columns:1fr}
+    #loginView{margin:30px auto!important;padding:23px}
+    #btnSimpanTrx{width:100%}
+    #formInputCard>div:last-child{text-align:stretch!important}
+  }
+  @media print{
+    body{background:#fff}.container{max-width:none;padding:0}
+    .header{background:#14532d!important;print-color-adjust:exact}
+    button,.tabs,#formInputCard,#offlineBanner{display:none!important}
+    .card{box-shadow:none;break-inside:avoid}
+  }
+
+  /* Dashboard, inventory summary and transaction tools */
+  .dashboard-section{margin-bottom:22px}
+  .dashboard-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:4px 2px 17px}
+  .dashboard-heading h2{font-size:1.45rem;letter-spacing:-.04em;margin:3px 0;color:#173d27}
+  .dashboard-heading p,.panel-heading p{margin:0;color:var(--muted);font-size:.84rem}
+  .eyebrow{font-size:.68rem;letter-spacing:.13em;font-weight:800;color:#b18432}
+  .dashboard-period,.panel-mark{font-size:.72rem;font-weight:800;color:#28623d;background:#eaf4ed;border:1px solid #d8e9dc;padding:7px 11px;border-radius:999px;white-space:nowrap}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}
+  .kpi-card{background:#fff;border:1px solid var(--border);border-radius:15px;padding:17px 18px;box-shadow:var(--shadow);min-width:0}
+  .kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#647469;font-size:.77rem;font-weight:700}
+  .kpi-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#edf6ef;color:#1d7542;font-size:1rem}
+  .kpi-value{display:block;margin-top:12px;font-size:clamp(1.1rem,1.8vw,1.55rem);font-weight:850;letter-spacing:-.04em;color:#193d29;overflow-wrap:anywhere}
+  .kpi-foot{font-size:.72rem;color:#829087;margin-top:4px}
+  .dashboard-lower{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:15px}
+  .dashboard-lower .card{margin:0}
+  .panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:18px}
+  .panel-heading h3{font-size:.98rem;margin:0 0 3px;color:#204b31}
+  .monthly-chart{display:grid;gap:10px}
+  .chart-row{display:grid;grid-template-columns:34px minmax(0,1fr) 86px;align-items:center;gap:9px;font-size:.72rem;color:#6b7a70}
+  .chart-bars{display:grid;gap:3px}
+  .chart-track{height:7px;background:#edf2ee;border-radius:20px;overflow:hidden}
+  .chart-bar{height:100%;border-radius:20px;background:linear-gradient(90deg,#1b7542,#48ae70);min-width:0}
+  .chart-bar.secondary{background:linear-gradient(90deg,#d5a548,#edc978)}
+  .chart-value{text-align:right;font-variant-numeric:tabular-nums;color:#4b5d50;font-size:.68rem}
+  .stock-icon{display:grid;place-items:center;width:33px;height:33px;border-radius:10px;background:#fbf4e6;color:#a77825;font-size:1.1rem}
+  .stock-total{padding:16px;border-radius:13px;background:linear-gradient(120deg,#14532d,#247d49);color:#fff}
+  .stock-total span{display:block;font-size:.76rem;color:#d8eadc}
+  .stock-total strong{display:block;font-size:1.65rem;margin-top:4px;letter-spacing:-.04em}
+  .stock-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+  .stock-stats div{padding:12px;background:#f5f8f5;border:1px solid #e7eee8;border-radius:11px}
+  .stock-stats span{display:block;font-size:.7rem;color:#718076}
+  .stock-stats strong{display:block;margin-top:4px;color:#244b32;font-size:1rem}
+  .stock-note{font-size:.7rem;line-height:1.5;color:#829087;margin:8px 0 0}
+  .history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .history-heading h2{margin:0}
+  .history-actions{display:flex;gap:7px;flex-wrap:wrap}
+  .history-actions button,.filter-toolbar button{font-size:.76rem;padding:8px 11px}
+  .filter-toolbar{display:grid;grid-template-columns:minmax(180px,1.5fr) minmax(150px,1fr) minmax(140px,.8fr) auto;gap:9px;margin-bottom:13px}
+  .filter-toolbar input,.filter-toolbar select{min-height:39px;font-size:.8rem}
+  @media(max-width:900px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-lower{grid-template-columns:1fr}}
+  @media(max-width:620px){
+    .dashboard-heading{align-items:flex-start;flex-direction:column}
+    .kpi-grid{gap:9px}.kpi-card{padding:13px}
+    .kpi-value{font-size:1.12rem}
+    .filter-toolbar{grid-template-columns:1fr 1fr}
+    .filter-toolbar input[type=search]{grid-column:1/-1}
+    .history-heading{align-items:flex-start;flex-direction:column}
+    .chart-row{grid-template-columns:28px minmax(0,1fr) 72px}
+  }
+  @media print{
+    .dashboard-section{break-inside:avoid}
+    .filter-toolbar,.history-actions{display:none!important}
+  }
+
+  
+/* RAHAYU / PadiPro-inspired application shell */
+body{background:#f4f8f5!important;color:#203329!important}
+.container{max-width:none!important;width:100%!important;margin:0!important;padding:0 26px 42px 286px!important}
+.header{margin:0 -26px 18px -286px!important;padding:18px 28px 18px 310px!important;background:#123f2c!important;color:#fff!important;border:0!important;border-radius:0!important;box-shadow:0 5px 20px rgba(16,55,37,.12)}
+.header h1{color:#fff!important;font-size:20px!important;letter-spacing:.2px}
+.header small{color:#c3d9cb!important}
+#userHeaderInfo .badge{background:#e7f4eb!important;color:#176b45!important}
+.rahayu-sidebar{position:fixed;z-index:20;left:0;top:0;bottom:0;width:260px;padding:24px 16px;background:#123f2c;color:#fff;display:flex;flex-direction:column}
+.rahayu-brand{display:flex;align-items:center;gap:11px;padding:0 8px 24px;border-bottom:1px solid #ffffff24}
+.rahayu-logo{width:40px;height:40px;border-radius:12px;background:#e9f5ec;color:#176b45;display:grid;place-items:center;font-size:22px}
+.rahayu-brand b{display:block;font-size:17px;letter-spacing:.5px}.rahayu-brand small{display:block;color:#b9d1c3;font-size:10px;margin-top:3px}
+.rahayu-nav-label{font-size:10px;letter-spacing:1.4px;color:#9ab9a7;margin:24px 10px 9px}
+.rahayu-nav{display:grid;gap:4px}
+.rahayu-nav button{width:100%;border:0;background:transparent;color:#d4e5da;text-align:left;padding:12px;border-radius:10px;cursor:pointer;font-size:12px;display:flex;gap:11px;align-items:center}
+.rahayu-nav button span{width:19px;text-align:center;font-size:15px}
+.rahayu-nav button:hover,.rahayu-nav button.active{background:#ffffff1b;color:#fff}
+.rahayu-sidebar-foot{margin-top:auto;padding:15px 9px 2px;color:#a9c5b4;font-size:10px;line-height:1.7}
+.rahayu-main{min-width:0}
+#executiveDashboard{margin-top:4px}
+.dashboard-section,.card,.tabs,.table-card{border-radius:14px!important}
+.card{box-shadow:0 8px 24px rgba(29,65,45,.045)!important}
+.tabs{background:#eaf5ee!important;border:1px solid #dcebe1!important;padding:5px!important}
+.tab-btn.active{background:#176b45!important;color:#fff!important}
+button.btn-primary,.btn-primary{background:#176b45!important}
+button.btn-secondary,.btn-secondary{border-radius:9px!important}
+#loginView{margin:70px auto!important;box-shadow:0 12px 35px rgba(29,65,45,.09)!important;border:1px solid #e2ebe5!important}
+#offlineBanner{margin-top:14px}
+@media(max-width:760px){
+ .rahayu-sidebar{width:66px;padding:15px 7px}
+ .rahayu-brand{padding:0 4px 18px;justify-content:center}
+ .rahayu-brand span:last-child,.rahayu-nav-label,.rahayu-sidebar-foot{display:none}
+ .rahayu-nav button{justify-content:center;padding:13px 4px;font-size:0;min-height:42px}
+ .rahayu-nav button span{font-size:17px;width:auto}
+ .container{padding:0 12px 28px 78px!important}
+ .header{margin:0 -12px 14px -78px!important;padding:15px 12px 15px 88px!important;gap:8px}
+ .header h1{font-size:15px!important}
+ #userHeaderInfo{flex-wrap:wrap}
+}
+@media print{
+ .rahayu-sidebar{display:none!important}
+ .container{padding:0!important}
+ .header{margin:0!important;padding:10px!important;background:#fff!important;color:#000!important}
+ .header h1,.header small{color:#000!important}
+}
+
+</style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
+<body>
 
-    <!-- TOP NAVIGATION -->
-    <header class="bg-emerald-700 text-white shadow-md">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <div class="bg-white text-emerald-700 p-2 rounded-xl font-bold shadow-sm">
-                    <i class="fa-solid fa-seedling text-lg"></i>
-                </div>
-                <div>
-                    <h1 class="font-bold text-base leading-tight">CV. RAHAYU</h1>
-                    <p class="text-xs text-emerald-100">Manajemen Penggilingan Padi</p>
-                </div>
-            </div>
+<div class="container">
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <h1>RAHAYU ACCOUNTING MANAGEMENT SYSTEM</h1>
+      <small>Pembukuan Penggilingan Padi · Bangun Sari, Bekri, Lampung Tengah</small>
+    </div>
+    <div id="userHeaderInfo" class="hidden" style="display:flex; align-items:center; gap:8px;">
+      <span class="badge" id="badgeUser">-</span>
+      <button class="btn-secondary" style="padding:6px 12px; font-size:0.8rem;" onclick="logout()">Keluar</button>
+    </div>
+  </div>
 
-            <div id="userHeaderInfo" class="hidden flex items-center space-x-3">
-                <div class="text-right hidden sm:block">
-                    <p id="navUserName" class="font-semibold text-xs leading-tight"></p>
-                    <p id="navUserRole" class="text-[10px] text-emerald-200 uppercase font-mono"></p>
-                </div>
-                <button onclick="logout()" class="bg-emerald-800 hover:bg-emerald-900 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition">
-                    <i class="fa-solid fa-right-from-bracket"></i> Keluar
-                </button>
-            </div>
+  <!-- STATUS OFFLINE / ANTREAN -->
+  <div id="offlineBanner" class="alert alert-offline hidden">
+    <strong>Mode Offline / Antrean Lokal:</strong> Ada <span id="queueCount">0</span> transaksi tersimpan di HP dan belum terkirim ke Google Sheets.
+    <button class="btn-warning" style="padding:4px 10px; font-size:0.8rem; margin-left:8px;" onclick="syncOfflineQueue()">Kirim Sekarang</button>
+  </div>
+
+  <!-- LOGIN SECTION (HANYA USERNAME & PIN) -->
+  <div id="loginView" class="card" style="max-width: 400px; margin: 40px auto;">
+    <h2>Masuk Sistem Pembukuan</h2>
+    <div style="margin-bottom:12px;">
+      <label>Username</label>
+      <input type="text" id="loginUser" placeholder="Masukkan username" autocomplete="username" />
+    </div>
+    <div style="margin-bottom:16px;">
+      <label>Password / PIN</label>
+      <input type="password" id="loginPin" placeholder="Masukkan PIN" inputmode="numeric" onkeydown="if(event.key==='Enter') doLogin()" />
+    </div>
+    <button class="btn-primary" style="width:100%;" id="btnLogin" onclick="doLogin()">Masuk</button>
+  </div>
+
+  <!-- MAIN APP SECTION -->
+  <div id="appView" class="hidden">
+    <aside class="rahayu-sidebar">
+      <div class="rahayu-brand"><span class="rahayu-logo">🌾</span><span><b>RAHAYU</b><small>Accounting Management</small></span></div>
+      <div class="rahayu-nav-label">MENU UTAMA</div>
+      <nav class="rahayu-nav">
+        <button class="active" data-rahayu="dashboard" onclick="rahayuNavigate('dashboard')"><span>▦</span>Dashboard</button>
+        <button data-rahayu="bawon" onclick="rahayuNavigate('bawon')"><span>🌾</span>Gabah / Bawon Masuk</button>
+        <button data-rahayu="beraskeluar" onclick="rahayuNavigate('beraskeluar')"><span>📦</span>Beras Keluar</button>
+        <button data-rahayu="jual" onclick="rahayuNavigate('jual')"><span>🛒</span>Penjualan Beras</button>
+        <button data-rahayu="keluar" onclick="rahayuNavigate('keluar')"><span>↘</span>Pengeluaran</button>
+      </nav>
+      <div class="rahayu-nav-label">KEUANGAN</div>
+      <nav class="rahayu-nav">
+        <button data-rahayu="laporan" onclick="rahayuNavigate('laporan')"><span>▤</span>Laporan & Rekap</button>
+      </nav>
+      <div class="rahayu-sidebar-foot">CV. RAHAYU<br>Kelola usaha lebih rapi.</div>
+    </aside>
+    <div class="rahayu-main">
+    <!-- Filter Tahun & Refresh -->
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <label style="margin:0;">Tahun Buku:</label>
+        <select id="filterTahun" style="width:auto;" onchange="loadDashboard()">
+          <option value="2026">2026</option>
+          <option value="2027">2027</option>
+          <option value="2028">2028</option>
+          <option value="2029">2029</option>
+          <option value="2030">2030</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-secondary" onclick="loadDashboard()">Segarkan Data</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD RINGKAS -->
+    <section id="executiveDashboard" class="dashboard-section">
+      <div class="dashboard-heading">
+        <div>
+          <div class="eyebrow">RINGKASAN USAHA</div>
+          <h2>Dashboard CV. Rahayu</h2>
+          <p>Ikhtisar pembukuan dan operasional berdasarkan data Google Sheets.</p>
         </div>
-    </header>
-
-    <!-- MAIN CONTAINER -->
-    <main class="flex-grow max-w-5xl w-full mx-auto p-4 sm:p-6">
-
-        <!-- CONFIG SECTION -->
-        <div id="configSection" class="glass-card rounded-2xl p-6 max-w-md mx-auto my-8 shadow-sm">
-            <h2 class="font-bold text-slate-800 text-base mb-2 flex items-center gap-2">
-                <i class="fa-solid fa-plug text-emerald-600"></i> Hubungkan Google Sheets
-            </h2>
-            <p class="text-xs text-slate-500 mb-4">Masukkan Web App URL dari Google Apps Script.</p>
-            <div class="space-y-3">
-                <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 text-xs border rounded-lg focus:ring-2 focus:ring-emerald-500">
-                <button onclick="saveScriptUrl()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 rounded-lg text-xs transition">
-                    Simpan Koneksi
-                </button>
-            </div>
+        <div class="dashboard-period" id="dashboardPeriod">Tahun buku 2026</div>
+      </div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="dashboard-lower">
+        <div class="card chart-card">
+          <div class="panel-heading">
+            <div><h3 id="chartTitle">Tren Bulanan</h3><p>Perbandingan aktivitas setiap bulan.</p></div>
+            <span class="panel-mark">12 BULAN</span>
+          </div>
+          <div id="monthlyChart" class="monthly-chart"></div>
         </div>
-
-        <!-- LOGIN SECTION -->
-        <div id="loginSection" class="hidden glass-card rounded-2xl p-6 max-w-md mx-auto my-8 shadow-sm">
-            <div class="text-center mb-6">
-                <h2 class="font-bold text-xl text-slate-800">Silakan Masuk</h2>
-                <p class="text-xs text-slate-500 mt-1">Sistem Pembukuan Terpusat CV. Rahayu</p>
-            </div>
-            
-            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Username</label>
-                    <div class="relative">
-                        <i class="fa-solid fa-user absolute left-3 top-2.5 text-slate-400 text-xs"></i>
-                        <input type="text" id="usernameInput" required class="w-full pl-9 pr-3 py-2 text-xs border rounded-lg focus:ring-2 focus:ring-emerald-500">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
-                    <div class="relative">
-                        <i class="fa-solid fa-lock absolute left-3 top-2.5 text-slate-400 text-xs"></i>
-                        <input type="password" id="passwordInput" required class="w-full pl-9 pr-3 py-2 text-xs border rounded-lg focus:ring-2 focus:ring-emerald-500">
-                    </div>
-                </div>
-                <button type="submit" id="btnLogin" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-lg text-xs transition flex justify-center items-center gap-2">
-                    <span>Masuk Aplikasi</span>
-                </button>
-            </form>
-            <div class="mt-4 text-center">
-                <button onclick="showConfig()" class="text-[11px] text-slate-400 hover:text-emerald-600">Ubah URL Google Sheets</button>
-            </div>
+        <div class="card stock-card">
+          <div class="panel-heading">
+            <div><h3>Arus Stok Beras</h3><p>Mengikuti rekap operasional dari server.</p></div>
+            <span class="stock-icon">▤</span>
+          </div>
+          <div class="stock-total">
+            <span>Saldo bawon tersisa</span>
+            <strong id="stockBalance">0 Kg</strong>
+          </div>
+          <div class="stock-stats">
+            <div><span>Bawon diterima</span><strong id="stockIn">0 Kg</strong></div>
+            <div><span>Jual beras</span><strong id="stockSold">0 Kg</strong></div>
+          </div>
+          <p class="stock-note">Saldo ditampilkan sesuai nilai “Sisa Bawon” pada rekap bulanan sistem lama. Transaksi Beras Keluar tetap tercatat pada riwayat dan tidak mengubah rumus lama.</p>
         </div>
+      </div>
+    </section>
 
-        <!-- DASHBOARD CONTAINER -->
-        <div id="dashboardSection" class="hidden space-y-6">
 
-            <!-- WELCOME BANNER -->
-            <div class="bg-gradient-to-r from-emerald-600 to-teal-700 rounded-2xl p-5 text-white shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div>
-                    <h2 id="welcomeTitle" class="font-bold text-lg">Selamat Datang, Pengguna</h2>
-                    <p class="text-xs text-emerald-100 mt-0.5">Pilih menu di bawah untuk mencatat transaksi atau melihat laporan.</p>
-                </div>
-                <div id="backToMenuBtn" class="hidden">
-                    <button onclick="showMainDashboard()" class="bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
-                        <i class="fa-solid fa-arrow-left"></i> Kembali ke Menu Utama
-                    </button>
-                </div>
-            </div>
+    <!-- NAVIGATION TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tabBtnTrx" onclick="switchTab('trx')">Transaksi Harian</button>
+      <button class="tab-btn" id="tabBtnBulan" onclick="switchTab('bulan')">Rekap Bulanan</button>
+      <button class="tab-btn hidden" id="tabBtnTahun" onclick="switchTab('tahun')">Rekap Tahunan</button>
+    </div>
 
-            <!-- MENU UTAMA GRID (Card Style) -->
-            <div id="mainMenuGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <!-- Card 1: Penjualan -->
-                <div onclick="openMenu('penjualan')" class="menu-card glass-card p-5 rounded-2xl cursor-pointer text-center flex flex-col items-center justify-center border border-slate-200">
-                    <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg mb-3">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                    </div>
-                    <h3 class="font-bold text-xs text-slate-800">Penjualan Beras</h3>
-                </div>
-
-                <!-- Card 2: Pengeluaran -->
-                <div onclick="openMenu('pengeluaran')" class="menu-card glass-card p-5 rounded-2xl cursor-pointer text-center flex flex-col items-center justify-center border border-slate-200">
-                    <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-lg mb-3">
-                        <i class="fa-solid fa-wallet"></i>
-                    </div>
-                    <h3 class="font-bold text-xs text-slate-800">Pengeluaran</h3>
-                </div>
-
-                <!-- Card 3: Beras Masuk/Keluar -->
-                <div onclick="openMenu('stok')" class="menu-card glass-card p-5 rounded-2xl cursor-pointer text-center flex flex-col items-center justify-center border border-slate-200">
-                    <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-lg mb-3">
-                        <i class="fa-solid fa-warehouse"></i>
-                    </div>
-                    <h3 class="font-bold text-xs text-slate-800">Stok Beras</h3>
-                </div>
-
-                <!-- Card 4: Laporan / Rekap -->
-                <div onclick="openMenu('laporan')" class="menu-card glass-card p-5 rounded-2xl cursor-pointer text-center flex flex-col items-center justify-center border border-slate-200">
-                    <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-lg mb-3">
-                        <i class="fa-solid fa-chart-pie"></i>
-                    </div>
-                    <h3 id="labelMenuLaporan" class="font-bold text-xs text-slate-800">Rekap Semua Transaksi</h3>
-                </div>
-            </div>
-
-            <!-- SUB-SECTION PANELS -->
-            <div id="subContentPanel" class="hidden">
-                
-                <!-- PANEL 1: PENJUALAN BERAS & PEMASUKAN -->
-                <div id="panelPenjualan" class="hidden glass-card rounded-2xl p-6 shadow-sm max-w-xl mx-auto">
-                    <h3 class="font-bold text-sm text-slate-800 mb-1 flex items-center gap-2">
-                        <i class="fa-solid fa-cart-shopping text-emerald-600"></i> Catat Transaksi Penjualan Beras
-                    </h3>
-                    <p class="text-xs text-slate-500 mb-4">Input data penjualan harian ke pembeli/toko.</p>
-                    
-                    <form onsubmit="submitPenjualan(event)" class="space-y-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
-                            <input type="date" id="pjTanggal" required class="w-full px-3 py-2 text-xs border rounded-lg">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Item / Produk</label>
-                            <input type="text" id="pjItem" value="BERAS" required class="w-full px-3 py-2 text-xs border rounded-lg bg-slate-50">
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Harga per Kg (Rp)</label>
-                                <input type="number" id="pjHarga" placeholder="11500" required class="w-full px-3 py-2 text-xs border rounded-lg">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah (Qty / Kg)</label>
-                                <input type="number" id="pjQty" placeholder="100" required class="w-full px-3 py-2 text-xs border rounded-lg">
-                            </div>
-                        </div>
-                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 rounded-lg text-xs transition">
-                            Simpan Penjualan
-                        </button>
-                    </form>
-                </div>
-
-                <!-- PANEL 2: PENGELUARAN KEUANGAN (Kategori & Keterangan Terpisah) -->
-                <div id="panelPengeluaran" class="hidden glass-card rounded-2xl p-6 shadow-sm max-w-xl mx-auto">
-                    <h3 class="font-bold text-sm text-slate-800 mb-1 flex items-center gap-2">
-                        <i class="fa-solid fa-wallet text-rose-600"></i> Catat Pengeluaran Keuangan
-                    </h3>
-                    <p class="text-xs text-slate-500 mb-4">Operasional, solar, listrik, gaji, THR, atau uang diambil owner.</p>
-                    
-                    <form onsubmit="submitPengeluaran(event)" class="space-y-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
-                            <input type="date" id="pgTanggal" required class="w-full px-3 py-2 text-xs border rounded-lg">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori Pengeluaran</label>
-                            <select id="pgKategori" required class="w-full px-3 py-2 text-xs border rounded-lg bg-white">
-                                <option value="">-- Pilih Kategori --</option>
-                                <option value="Uang Diambil Owner 1">Uang Diambil Owner 1</option>
-                                <option value="Uang Diambil Owner 2">Uang Diambil Owner 2</option>
-                                <option value="BIAYA OPERASIONAL">BIAYA OPERASIONAL</option>
-                                <option value="Gaji Karyawan">Gaji Karyawan</option>
-                                <option value="THR">THR</option>
-                                <option value="Lain-lain">Lain-lain</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan / Item Pengeluaran</label>
-                            <input type="text" id="pgItem" placeholder="Contoh: solar, air aki, listrik, dll" required class="w-full px-3 py-2 text-xs border rounded-lg">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Total Nominal (Rp)</label>
-                            <input type="number" id="pgTotal" placeholder="Nominal Rupiah" required class="w-full px-3 py-2 text-xs border rounded-lg">
-                        </div>
-                        <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-semibold py-2 rounded-lg text-xs transition">
-                            Simpan Pengeluaran
-                        </button>
-                    </form>
-                </div>
-
-                <!-- PANEL 3: STOK (BERAS MASUK & KELUAR + EDIT/HAPUS ADMIN) -->
-                <div id="panelStok" class="hidden glass-card rounded-2xl p-6 shadow-sm space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- Form Beras Masuk -->
-                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                            <h4 class="font-bold text-xs text-slate-800 mb-2"><i class="fa-solid fa-arrow-down-to-line text-emerald-600"></i> Input Beras Masuk</h4>
-                            <form onsubmit="submitBerasMasuk(event)" class="space-y-2">
-                                <input type="date" id="bmTanggal" required class="w-full px-2.5 py-1.5 text-xs border rounded-lg">
-                                <input type="number" id="bmQty" placeholder="Jumlah Qty (Kg)" required class="w-full px-2.5 py-1.5 text-xs border rounded-lg">
-                                <button type="submit" class="w-full bg-emerald-600 text-white font-semibold py-1.5 rounded-lg text-xs">Simpan Beras Masuk</button>
-                            </form>
-                        </div>
-
-                        <!-- Form Beras Keluar -->
-                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                            <h4 class="font-bold text-xs text-slate-800 mb-2"><i class="fa-solid fa-arrow-up-from-line text-amber-600"></i> Input Beras Keluar</h4>
-                            <form onsubmit="submitBerasKeluar(event)" class="space-y-2">
-                                <input type="date" id="bkTanggal" required class="w-full px-2.5 py-1.5 text-xs border rounded-lg">
-                                <select id="bkJenis" required class="w-full px-2.5 py-1.5 text-xs border rounded-lg bg-white">
-                                    <option value="">-- Pilih Jenis Keluar --</option>
-                                    <option value="diambil owner1">Diambil Owner 1</option>
-                                    <option value="diambil owner2">Diambil Owner 2</option>
-                                    <option value="tunjangan karyawan 1">Tunjangan Karyawan 1</option>
-                                    <option value="tunjangan karyawan 2">Tunjangan Karyawan 2</option>
-                                    <option value="terjual oleh admin">Terjual oleh Admin</option>
-                                </select>
-                                <input type="number" id="bkQty" placeholder="Jumlah Qty (Kg)" required class="w-full px-2.5 py-1.5 text-xs border rounded-lg">
-                                <button type="submit" class="w-full bg-amber-600 text-white font-semibold py-1.5 rounded-lg text-xs">Simpan Beras Keluar</button>
-                            </form>
-                        </div>
-                    </div>
-
-                    <!-- Filter Tanggal & Daftar Data (Admin Bisa Koreksi/Hapus) -->
-                    <div class="border-t pt-4">
-                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-3">
-                            <h4 class="font-bold text-xs text-slate-800">Daftar Aktivitas Beras Masuk & Keluar (Koreksi Data)</h4>
-                            <div class="flex items-center gap-2 w-full sm:w-auto">
-                                <input type="date" id="filterDate" class="px-2 py-1 text-xs border rounded-lg">
-                                <button onclick="filterStokData()" class="bg-slate-200 hover:bg-slate-300 px-3 py-1 rounded-lg text-xs font-semibold">Filter</button>
-                                <button onclick="loadAllData()" class="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-lg text-xs font-semibold"><i class="fa-solid fa-rotate"></i></button>
-                            </div>
-                        </div>
-                        <div id="stokTableContainer" class="overflow-x-auto text-xs text-slate-600">
-                            Memuat data...
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PANEL 4: PUSAT REKAPITULASI SEMUA TRANSAKSI -->
-                <div id="panelLaporan" class="hidden glass-card rounded-2xl p-6 shadow-sm space-y-6">
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b pb-4">
-                        <div>
-                            <h3 class="font-bold text-sm text-slate-800">Pusat Rekapitulasi Semua Transaksi</h3>
-                            <p class="text-xs text-slate-500">Filter berdasarkan bulan dan tahun untuk laporan spesifik</p>
-                        </div>
-                        
-                        <!-- FILTER BULAN & TAHUN -->
-                        <div class="flex items-center gap-2 w-full sm:w-auto">
-                            <select id="filterBulan" class="px-2.5 py-1.5 text-xs border rounded-lg bg-white">
-                                <option value="">-- Semua Bulan --</option>
-                                <option value="01">Januari</option>
-                                <option value="02">Februari</option>
-                                <option value="03">Maret</option>
-                                <option value="04">April</option>
-                                <option value="05">Mei</option>
-                                <option value="06">Juni</option>
-                                <option value="07">Juli</option>
-                                <option value="08">Agustus</option>
-                                <option value="09">September</option>
-                                <option value="10">Oktober</option>
-                                <option value="11">November</option>
-                                <option value="12">Desember</option>
-                            </select>
-                            <select id="filterTahun" class="px-2.5 py-1.5 text-xs border rounded-lg bg-white">
-                                <option value="">-- Semua Tahun --</option>
-                                <option value="2025">2025</option>
-                                <option value="2026">2026</option>
-                                <option value="2027">2027</option>
-                                <option value="2028">2028</option>
-                            </select>
-                            <button onclick="applyFilterRekap()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">
-                                <i class="fa-solid fa-filter"></i> Filter
-                            </button>
-                            <button onclick="resetFilterRekap()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold" title="Reset Filter">
-                                <i class="fa-solid fa-rotate-right"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Sub Tab Rekap -->
-                    <div class="flex border-b border-slate-200 gap-2 overflow-x-auto">
-                        <button onclick="switchRekapTab('laba')" id="tabRekapLaba" class="px-3 py-2 text-xs font-semibold border-b-2 border-emerald-600 text-emerald-700 whitespace-nowrap">Rekap Laba</button>
-                        <button onclick="switchRekapTab('penjualan')" id="tabRekapPenjualan" class="px-3 py-2 text-xs font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Rekap Penjualan</button>
-                        <button onclick="switchRekapTab('pengeluaran')" id="tabRekapPengeluaran" class="px-3 py-2 text-xs font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Rekap Pengeluaran</button>
-                        <button onclick="switchRekapTab('stok')" id="tabRekapStok" class="px-3 py-2 text-xs font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Rekap Stok Beras</button>
-                    </div>
-
-                    <!-- 1. KONTEN REKAP LABA -->
-                    <div id="rekapContentLaba" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                                <p class="text-[11px] font-semibold text-slate-500">TOTAL LABA KOTOR USAHA</p>
-                                <h3 id="displayTotalLaba" class="text-xl font-bold text-slate-800 mt-1">Rp 0</h3>
-                            </div>
-                            <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
-                                <p class="text-[11px] font-semibold text-emerald-700">LABA BERSIH PER OWNER (50%)</p>
-                                <h3 id="displayLabaBersihOwner" class="text-xl font-bold text-emerald-700 mt-1">Rp 0</h3>
-                            </div>
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs text-slate-600">
-                                <thead class="bg-slate-100 uppercase text-slate-500 border-b">
-                                    <tr>
-                                        <th class="p-2">No</th>
-                                        <th class="p-2">Bulan</th>
-                                        <th class="p-2">Masuk</th>
-                                        <th class="p-2">Keluar</th>
-                                        <th class="p-2">Total Laba</th>
-                                        <th class="p-2 font-bold text-emerald-700">Laba Bersih Per Owner</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="rekapTableBody" class="divide-y divide-slate-100">
-                                    <tr><td colspan="6" class="p-3 text-center text-slate-400">Memuat rekap...</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <!-- 2. KONTEN REKAP PENJUALAN -->
-                    <div id="rekapContentPenjualan" class="hidden overflow-x-auto">
-                        <table class="w-full text-left text-xs text-slate-600">
-                            <thead class="bg-slate-100 uppercase text-slate-500 border-b">
-                                <tr>
-                                    <th class="p-2">ID</th>
-                                    <th class="p-2">Tanggal</th>
-                                    <th class="p-2">Item</th>
-                                    <th class="p-2">Harga/Kg</th>
-                                    <th class="p-2">Qty</th>
-                                    <th class="p-2">Total</th>
-                                </tr>
-                            </thead>
-                            <tbody id="rekapPenjualanBody" class="divide-y divide-slate-100">
-                                <tr><td colspan="6" class="p-3 text-center text-slate-400">Memuat data...</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <!-- 3. KONTEN REKAP PENGELUARAN -->
-                    <div id="rekapContentPengeluaran" class="hidden overflow-x-auto">
-                        <table class="w-full text-left text-xs text-slate-600">
-                            <thead class="bg-slate-100 uppercase text-slate-500 border-b">
-                                <tr>
-                                    <th class="p-2">ID</th>
-                                    <th class="p-2">Tanggal</th>
-                                    <th class="p-2">Kategori</th>
-                                    <th class="p-2">Keterangan</th>
-                                    <th class="p-2">Total Nominal</th>
-                                </tr>
-                            </thead>
-                            <tbody id="rekapPengeluaranBody" class="divide-y divide-slate-100">
-                                <tr><td colspan="5" class="p-3 text-center text-slate-400">Memuat data...</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <!-- 4. KONTEN REKAP STOK BERAS -->
-                    <div id="rekapContentStok" class="hidden space-y-4">
-                        <div>
-                            <h4 class="font-bold text-xs text-slate-700 mb-2">Beras Masuk</h4>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left text-xs text-slate-600">
-                                    <thead class="bg-slate-100 uppercase text-slate-500 border-b">
-                                        <tr><th class="p-2">ID</th><th class="p-2">Keterangan</th><th class="p-2">Tanggal</th><th class="p-2">Qty</th></tr>
-                                    </thead>
-                                    <tbody id="rekapBerasMasukBody" class="divide-y divide-slate-100"><tr><td colspan="4" class="p-2 text-center text-slate-400">Memuat...</td></tr></tbody>
-                                </table>
-                            </div>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-xs text-slate-700 mb-2">Beras Keluar</h4>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left text-xs text-slate-600">
-                                    <thead class="bg-slate-100 uppercase text-slate-500 border-b">
-                                        <tr><th class="p-2">ID</th><th class="p-2">Tanggal</th><th class="p-2">Jenis Keluar</th><th class="p-2">Qty</th></tr>
-                                    </thead>
-                                    <tbody id="rekapBerasKeluarBody" class="divide-y divide-slate-100"><tr><td colspan="4" class="p-2 text-center text-slate-400">Memuat...</td></tr></tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-
+    <!-- TAB 1: TRANSAKSI HARIAN -->
+    <div id="tabTrx">
+      <!-- Form Input (Hanya Admin & Operator) -->
+      <div id="formInputCard" class="card">
+        <h2>Input Transaksi Harian</h2>
+        <div class="grid-3">
+          <div>
+            <label>Tanggal</label>
+            <input type="date" id="trxTanggal" />
+          </div>
+          <div>
+            <label>Kategori</label>
+            <select id="trxKategori" onchange="adjustFormFields()">
+              <option value="Bawon">Bawon (Upah Giling Kg)</option>
+              <option value="Jual Beras">Jual Beras</option>
+              <option value="Beras Keluar">Beras Keluar</option>
+              <option value="Uang Keluar">Uang Keluar</option>
+              <option value="Biaya Operasi (BO)">Biaya Operasi (BO)</option>
+              <option value="Biaya Perawatan (Service)">Biaya Perawatan (Service)</option>
+              <option value="Rokok">Rokok</option>
+            </select>
+          </div>
+          <div>
+            <label>Pihak / Keterangan</label>
+            <select id="trxPihak">
+              <option value="Petani">Petani</option>
+              <option value="Pembeli">Pembeli</option>
+              <option value="PKD (Pakde)">PKD (Pakde)</option>
+              <option value="MJB (Mujib)">MJB (Mujib)</option>
+              <option value="Gendon">Gendon</option>
+              <option value="Topa">Topa</option>
+              <option value="Umum">Umum</option>
+            </select>
+          </div>
         </div>
 
-    </main>
+        <div class="grid-3" style="margin-top:12px;">
+          <div id="wrapKg">
+            <label>Berat (Kg)</label>
+            <input type="number" id="trxKg" placeholder="0" step="0.1" oninput="autoCalcNominal()" />
+          </div>
+          <div id="wrapHarga">
+            <label>Harga Beras (Rp/Kg)</label>
+            <input type="number" id="trxHarga" placeholder="11000" oninput="autoCalcNominal()" />
+          </div>
+          <div id="wrapNominal">
+            <label>Nominal (Rp)</label>
+            <input type="number" id="trxNominal" placeholder="0" />
+          </div>
+        </div>
 
-    <!-- FOOTER -->
-    <footer class="bg-white border-t py-3 mt-auto text-center text-xs text-slate-400">
-        &copy; 2026 CV. Rahayu - Penggilingan Padi
-    </footer>
+        <div style="margin-top:12px;">
+          <label>Catatan Tambahan (Opsional)</label>
+          <input type="text" id="trxKet" placeholder="Contoh: Solar, karung, nama petani, dll." />
+        </div>
 
-    <!-- JAVASCRIPT LOGIC -->
-    <script>
-        let SCRIPT_URL = localStorage.getItem("CV_RAHAYU_SCRIPT_URL") || "";
-        let currentUser = null;
-        let globalPayload = null;
+        <div id="infoOwnerRule" class="alert alert-info hidden" style="margin-top:12px; margin-bottom:0;">
+          <strong>Info Otomatis:</strong> Pengambilan uang oleh Owner (PKD / MJB) otomatis dicatat berpasangan (imbang) untuk kedua owner.
+        </div>
 
-        window.onload = function() {
-            const today = new Date().toISOString().split('T')[0];
-            document.querySelectorAll('input[type="date"]').forEach(el => el.value = today);
+        <div style="margin-top:14px; text-align:right;">
+          <button class="btn-primary" id="btnSimpanTrx" onclick="submitTransaksi()">Simpan Transaksi</button>
+        </div>
+      </div>
 
-            if (!SCRIPT_URL) {
-                showConfig();
-            } else {
-                showLogin();
-            }
-        };
+      <!-- Tabel Riwayat Transaksi -->
+      <div class="card">
+        <div class="history-heading">
+          <h2>Riwayat Transaksi Harian (<span id="lblTahunTrx">2026</span>)</h2>
+          <div class="history-actions">
+            <button class="btn-secondary" type="button" onclick="exportTransaksiCSV()">Ekspor CSV</button>
+            <button class="btn-secondary" type="button" onclick="window.print()">Cetak</button>
+          </div>
+        </div>
+        <div class="filter-toolbar">
+          <input id="filterTrxSearch" type="search" placeholder="Cari pihak, catatan, kategori..." oninput="applyTransactionFilters()" aria-label="Cari transaksi">
+          <select id="filterTrxKategori" onchange="applyTransactionFilters()" aria-label="Filter kategori">
+            <option value="">Semua kategori</option>
+            <option value="Bawon">Bawon</option><option value="Jual Beras">Jual Beras</option>
+            <option value="Beras Keluar">Beras Keluar</option><option value="Uang Keluar">Uang Keluar</option>
+            <option value="Biaya Operasi (BO)">Biaya Operasi (BO)</option>
+            <option value="Biaya Perawatan (Service)">Biaya Perawatan (Service)</option><option value="Rokok">Rokok</option>
+          </select>
+          <input id="filterTrxDate" type="date" onchange="applyTransactionFilters()" aria-label="Filter tanggal">
+          <button class="btn-secondary" type="button" onclick="clearTransactionFilters()">Reset</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Kategori</th>
+                <th>Pihak</th>
+                <th>Catatan</th>
+                <th class="num">Berat (Kg)</th>
+                <th class="num">Harga</th>
+                <th class="num">Nominal</th>
+                <th>Input Oleh</th>
+                <th id="thAksi">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyTrx"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
 
-        function showConfig() {
-            document.getElementById("configSection").classList.remove("hidden");
-            document.getElementById("loginSection").classList.add("hidden");
-            document.getElementById("dashboardSection").classList.add("hidden");
-            if(SCRIPT_URL) document.getElementById("scriptUrlInput").value = SCRIPT_URL;
+    <!-- TAB 2: REKAP BULANAN -->
+    <div id="tabBulan" class="hidden">
+      <!-- Ringkasan Operator (Gendon & Topa) -->
+      <div id="operatorBulanView" class="card hidden">
+        <h2>Rekap Operasional & Hak Upah Karyawan (<span id="lblTahunOp">2026</span>)</h2>
+        <p style="font-size:0.83rem; color:var(--muted); margin-top:0;">
+          Gaji Tetap (15 Kg/orang) + 50% porsi Gaji Perbawon (20% dari total nilai Bawon bulan berjalan).
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bulan</th>
+                <th class="num">Total Bawon (Kg)</th>
+                <th class="num">Patokan Harga</th>
+                <th class="num">Gaji Tetap (Total)</th>
+                <th class="num">Gaji Perbawon (Total)</th>
+                <th class="num">Estimasi Hak / Orang</th>
+                <th class="num">Jual Beras (Kg)</th>
+                <th class="num">Sisa Bawon (Kg)</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyBulanOp"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Ringkasan Lengkap Admin & Owner (Pakde & Mujib) -->
+      <div id="fullBulanView" class="card hidden">
+        <h2>Rekap Bulanan & Laba Bagi Hasil (<span id="lblTahunFull">2026</span>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bulan</th>
+                <th class="num">Bawon (Kg)</th>
+                <th class="num">Harga Beras</th>
+                <th class="num">Masuk (Rp)</th>
+                <th class="num">Gaji Tetap</th>
+                <th class="num">Rokok</th>
+                <th class="num">Gaji Perbawon</th>
+                <th class="num">BO</th>
+                <th class="num">Service</th>
+                <th class="num">Uang Keluar</th>
+                <th class="num">Beras PKD (x2)</th>
+                <th class="num">Beras MJB</th>
+                <th class="num">Total Keluar</th>
+                <th class="num">Selisih</th>
+                <th class="num">Laba / Owner</th>
+                <th class="num">Jual (Kg)</th>
+                <th class="num">Sisa Bawon</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyBulanFull"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: REKAP TAHUNAN (Hanya Admin & Owner) -->
+    <div id="tabTahun" class="hidden">
+      <div class="card">
+        <h2>Rekapitulasi Jangka Panjang (2026 – 2030)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tahun</th>
+                <th class="num">Total Bawon (Kg)</th>
+                <th class="num">Pemasukan (Rp)</th>
+                <th class="num">Pengeluaran (Rp)</th>
+                <th class="num">Total Selisih (Rp)</th>
+                <th class="num">Laba Per Owner (Rp)</th>
+                <th class="num">Sisa Bawon (Kg)</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyTahun"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDIT TRANSAKSI (Admin & Operator) -->
+<div id="editModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h2 style="margin-top:0; color:var(--primary);">Edit Transaksi</h2>
+    <input type="hidden" id="editId" />
+    <div style="margin-bottom:10px;">
+      <label>Tanggal</label>
+      <input type="date" id="editTanggal" />
+    </div>
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div>
+        <label>Kategori</label>
+        <select id="editKategori">
+          <option value="Bawon">Bawon</option>
+          <option value="Jual Beras">Jual Beras</option>
+          <option value="Beras Keluar">Beras Keluar</option>
+          <option value="Uang Keluar">Uang Keluar</option>
+          <option value="Biaya Operasi (BO)">Biaya Operasi (BO)</option>
+          <option value="Biaya Perawatan (Service)">Biaya Perawatan (Service)</option>
+          <option value="Rokok">Rokok</option>
+        </select>
+      </div>
+      <div>
+        <label>Pihak / Keterangan</label>
+        <select id="editPihak">
+          <option value="Petani">Petani</option>
+          <option value="Pembeli">Pembeli</option>
+          <option value="PKD (Pakde)">PKD (Pakde)</option>
+          <option value="MJB (Mujib)">MJB (Mujib)</option>
+          <option value="Gendon">Gendon</option>
+          <option value="Topa">Topa</option>
+          <option value="Umum">Umum</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-bottom:10px;">
+      <div>
+        <label>Berat (Kg)</label>
+        <input type="number" id="editKg" step="0.1" />
+      </div>
+      <div>
+        <label>Harga (Rp)</label>
+        <input type="number" id="editHarga" />
+      </div>
+      <div>
+        <label>Nominal (Rp)</label>
+        <input type="number" id="editNominal" />
+      </div>
+    </div>
+    <div style="margin-bottom:14px;">
+      <label>Catatan</label>
+      <input type="text" id="editKet" />
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn-secondary" onclick="closeEditModal()">Batal</button>
+      <button class="btn-primary" id="btnSaveEdit" onclick="saveEditTransaksi()">Simpan Perubahan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL        = 'https://script.google.com/macros/s/AKfycbwGp2XiJvNBaElBEMnJ0c8Fgmsa_lQPR9uiCTXNfxV9dQZ_pYoDGIkAIKv7h0otnCg4dg/exec';
+  const STORAGE_KEY_AUTH  = 'rahayu_auth_v2';
+  const STORAGE_KEY_QUEUE = 'rahayu_offline_queue';
+
+  let currentUser = null;
+  let currentPermissions = { canAdd: false, canEdit: false, canDelete: false };
+  let cachedTransaksi = [];
+  let visibleTransaksi = [];
+  let cachedRekapBulanan = [];
+
+  // Inisialisasi saat halaman dibuka
+  window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('trxTanggal').value = new Date().toISOString().slice(0, 10);
+
+    const savedAuth = localStorage.getItem(STORAGE_KEY_AUTH);
+    if (savedAuth) {
+      currentUser = JSON.parse(savedAuth);
+      showApp();
+    }
+    updateQueueBanner();
+    adjustFormFields();
+  });
+
+  window.addEventListener('online', () => {
+    syncOfflineQueue();
+  });
+
+  async function callApi(payload) {
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }
+
+  async function doLogin() {
+    const username = document.getElementById('loginUser').value.trim();
+    const pin = document.getElementById('loginPin').value.trim();
+
+    if (!username || !pin) {
+      alert('Masukkan Username dan PIN terlebih dahulu.');
+      return;
+    }
+
+    const btn = document.getElementById('btnLogin');
+    btn.disabled = true;
+    btn.textContent = 'Memeriksa...';
+
+    try {
+      const resp = await callApi({ action: 'login', username, pin });
+      if (resp.status === 'ok') {
+        currentUser = { ...resp.user, pin };
+        localStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(currentUser));
+        showApp();
+      } else {
+        alert(resp.message || 'Login gagal.');
+      }
+    } catch (err) {
+      alert('Gagal terhubung ke server: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Masuk';
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem(STORAGE_KEY_AUTH);
+    currentUser = null;
+    document.getElementById('appView').classList.add('hidden');
+    document.getElementById('userHeaderInfo').classList.add('hidden');
+    document.getElementById('loginView').classList.remove('hidden');
+  }
+
+  function showApp() {
+    document.getElementById('loginView').classList.add('hidden');
+    document.getElementById('appView').classList.remove('hidden');
+    document.getElementById('userHeaderInfo').classList.remove('hidden');
+    document.getElementById('badgeUser').textContent = `${currentUser.nama} (${currentUser.role})`;
+
+    const isOperator = currentUser.role === 'Operator';
+    const isOwner    = currentUser.role === 'Owner';
+
+    document.getElementById('formInputCard').classList.toggle('hidden', isOwner);
+    document.getElementById('tabBtnTahun').classList.toggle('hidden', isOperator);
+    document.getElementById('operatorBulanView').classList.toggle('hidden', !isOperator);
+    document.getElementById('fullBulanView').classList.toggle('hidden', isOperator);
+
+    syncOfflineQueue();
+    loadDashboard();
+  }
+
+
+  function rahayuNavigate(menu) {
+    document.querySelectorAll('.rahayu-nav button').forEach(b => b.classList.toggle('active', b.dataset.rahayu === menu));
+    if (menu === 'dashboard') {
+      switchTab('trx');
+      window.scrollTo({top: 0, behavior: 'smooth'});
+      return;
+    }
+    if (menu === 'laporan') {
+      switchTab('bulan');
+      document.getElementById('tabBulan').scrollIntoView({behavior:'smooth', block:'start'});
+      return;
+    }
+    switchTab('trx');
+    const kategori = document.getElementById('trxKategori');
+    if (menu === 'bawon') kategori.value = 'Bawon';
+    if (menu === 'beraskeluar') kategori.value = 'Beras Keluar';
+    if (menu === 'jual') kategori.value = 'Jual Beras';
+    if (menu === 'keluar') kategori.value = 'Uang Keluar';
+    adjustFormFields();
+    document.getElementById('formInputCard').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function switchTab(tab) {
+    document.getElementById('tabTrx').classList.toggle('hidden', tab !== 'trx');
+    document.getElementById('tabBulan').classList.toggle('hidden', tab !== 'bulan');
+    document.getElementById('tabTahun').classList.toggle('hidden', tab !== 'tahun');
+
+    document.getElementById('tabBtnTrx').classList.toggle('active', tab === 'trx');
+    document.getElementById('tabBtnBulan').classList.toggle('active', tab === 'bulan');
+    document.getElementById('tabBtnTahun').classList.toggle('active', tab === 'tahun');
+  }
+
+  function adjustFormFields() {
+    const kat = document.getElementById('trxKategori').value;
+    const pihak = document.getElementById('trxPihak').value;
+
+    const butuhKg = ['Bawon', 'Jual Beras', 'Beras Keluar'].includes(kat);
+    const butuhHarga = (kat === 'Jual Beras');
+    const butuhNominal = ['Jual Beras', 'Uang Keluar', 'Biaya Operasi (BO)', 'Biaya Perawatan (Service)', 'Rokok'].includes(kat);
+
+    document.getElementById('wrapKg').style.opacity = butuhKg ? '1' : '0.45';
+    document.getElementById('wrapHarga').style.opacity = butuhHarga ? '1' : '0.45';
+    document.getElementById('wrapNominal').style.opacity = butuhNominal ? '1' : '0.45';
+
+    const showRule = (kat === 'Uang Keluar' && (pihak === 'PKD (Pakde)' || pihak === 'MJB (Mujib)'));
+    document.getElementById('infoOwnerRule').classList.toggle('hidden', !showRule);
+  }
+
+  document.getElementById('trxPihak')?.addEventListener('change', adjustFormFields);
+
+  function autoCalcNominal() {
+    const kat = document.getElementById('trxKategori').value;
+    if (kat === 'Jual Beras') {
+      const kg = Number(document.getElementById('trxKg').value) || 0;
+      const hrg = Number(document.getElementById('trxHarga').value) || 0;
+      if (kg > 0 && hrg > 0) {
+        document.getElementById('trxNominal').value = kg * hrg;
+      }
+    }
+  }
+
+  async function submitTransaksi() {
+    const data = {
+      tanggal: document.getElementById('trxTanggal').value,
+      kategori: document.getElementById('trxKategori').value,
+      pihak: document.getElementById('trxPihak').value,
+      kg: Number(document.getElementById('trxKg').value) || 0,
+      harga: Number(document.getElementById('trxHarga').value) || 0,
+      nominal: Number(document.getElementById('trxNominal').value) || 0,
+      keterangan: document.getElementById('trxKet').value.trim()
+    };
+
+    if (!data.tanggal) {
+      alert('Tanggal wajib diisi.');
+      return;
+    }
+
+    const btn = document.getElementById('btnSimpanTrx');
+    btn.disabled = true;
+    btn.textContent = 'Menyimpan...';
+
+    try {
+      const resp = await callApi({
+        action: 'addTransaksi',
+        username: currentUser.username,
+        pin: currentUser.pin,
+        data
+      });
+      if (resp.status === 'ok') {
+        resetForm();
+        await loadDashboard();
+        alert(resp.message);
+      } else {
+        alert(resp.message);
+      }
+    } catch (err) {
+      const queue = JSON.parse(localStorage.getItem(STORAGE_KEY_QUEUE) || '[]');
+      queue.push(data);
+      localStorage.setItem(STORAGE_KEY_QUEUE, JSON.stringify(queue));
+      updateQueueBanner();
+      resetForm();
+      alert('Sinyal terputus! Transaksi disimpan sementara di HP dan akan dikirim otomatis saat online.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Simpan Transaksi';
+    }
+  }
+
+  function resetForm() {
+    document.getElementById('trxKg').value = '';
+    document.getElementById('trxHarga').value = '';
+    document.getElementById('trxNominal').value = '';
+    document.getElementById('trxKet').value = '';
+  }
+
+  function updateQueueBanner() {
+    const queue = JSON.parse(localStorage.getItem(STORAGE_KEY_QUEUE) || '[]');
+    const banner = document.getElementById('offlineBanner');
+    document.getElementById('queueCount').textContent = queue.length;
+    banner.classList.toggle('hidden', queue.length === 0);
+  }
+
+  async function syncOfflineQueue() {
+    if (!currentUser) return;
+    const queue = JSON.parse(localStorage.getItem(STORAGE_KEY_QUEUE) || '[]');
+    if (queue.length === 0) return;
+
+    const remaining = [];
+    for (const item of queue) {
+      try {
+        const resp = await callApi({
+          action: 'addTransaksi',
+          username: currentUser.username,
+          pin: currentUser.pin,
+          data: item
+        });
+        if (resp.status !== 'ok') remaining.push(item);
+      } catch (e) {
+        remaining.push(item);
+      }
+    }
+    localStorage.setItem(STORAGE_KEY_QUEUE, JSON.stringify(remaining));
+    updateQueueBanner();
+    if (remaining.length === 0) loadDashboard();
+  }
+
+  async function loadDashboard() {
+    const tahun = document.getElementById('filterTahun').value;
+    document.getElementById('lblTahunTrx').textContent = tahun;
+    document.getElementById('lblTahunOp').textContent = tahun;
+    document.getElementById('lblTahunFull').textContent = tahun;
+
+    try {
+      const resp = await callApi({
+        action: 'getDashboard',
+        username: currentUser.username,
+        pin: currentUser.pin,
+        tahun
+      });
+
+      if (resp.status !== 'ok') {
+        alert(resp.message);
+        return;
+      }
+
+      currentPermissions = resp.permissions;
+      cachedTransaksi = resp.transaksi || [];
+      cachedRekapBulanan = resp.rekapBulanan || [];
+      renderTransaksi(cachedTransaksi);
+      renderExecutiveDashboard(cachedRekapBulanan);
+      applyTransactionFilters();
+      renderRekapBulanan(cachedRekapBulanan);
+      renderRekapTahunan(resp.rekapTahunan || []);
+    } catch (err) {
+      console.warn('Gagal memuat data terbaru:', err.message);
+    }
+  }
+
+  function rp(n) {
+    const num = Number(n) || 0;
+    const prefix = num < 0 ? '-Rp' : 'Rp';
+    return prefix + Math.abs(Math.round(num)).toLocaleString('id-ID');
+  }
+
+  function kg(n) {
+    return (Number(n) || 0).toLocaleString('id-ID') + ' Kg';
+  }
+
+  function renderExecutiveDashboard(rows) {
+    const isOperator = currentUser && currentUser.role === 'Operator';
+    const total = key => rows.reduce((sum, row) => sum + (Number(row[key]) || 0), 0);
+    const latestStock = rows.length ? (Number(rows[rows.length - 1].sisaBawonKg) || 0) : 0;
+    const kpis = isOperator ? [
+      ['Total Bawon', kg(total('totalBawonKg')), 'Akumulasi tahun buku', '▤'],
+      ['Hak Upah / Orang', rp(rows.length ? total('estimasiHakPerKaryawanRp') / rows.length : 0), 'Rata-rata per bulan', '♙'],
+      ['Beras Terjual', kg(total('jualBerasKg')), 'Akumulasi penjualan', '↗'],
+      ['Sisa Bawon', kg(latestStock), 'Saldo pada bulan terakhir', '◫']
+    ] : [
+      ['Pemasukan', rp(total('masukRp')), 'Total sesuai rekap bulanan', '↗'],
+      ['Pengeluaran', rp(total('totalKeluarRp')), 'Total biaya dan pengambilan', '↘'],
+      ['Selisih Usaha', rp(total('totalSelisihRp')), 'Sesuai perhitungan lama', '±'],
+      ['Laba / Owner', rp(total('labaPerOwnerRp')), 'Akumulasi bagian per owner', '◈']
+    ];
+    document.getElementById('dashboardPeriod').textContent = 'Tahun buku ' + document.getElementById('filterTahun').value;
+    document.getElementById('kpiGrid').innerHTML = kpis.map(item => `
+      <div class="kpi-card"><div class="kpi-top"><span>${item[0]}</span><span class="kpi-icon">${item[3]}</span></div>
+      <strong class="kpi-value">${item[1]}</strong><div class="kpi-foot">${item[2]}</div></div>`).join('');
+
+    const maxValue = Math.max(1, ...rows.map(r => Math.max(
+      Number(isOperator ? r.totalBawonKg : r.masukRp) || 0,
+      Number(isOperator ? r.jualBerasKg : r.totalKeluarRp) || 0
+    )));
+    document.getElementById('chartTitle').textContent = isOperator ? 'Aktivitas Bawon & Penjualan' : 'Pemasukan & Pengeluaran Bulanan';
+    document.getElementById('monthlyChart').innerHTML = rows.length ? rows.map(r => {
+      const a = Number(isOperator ? r.totalBawonKg : r.masukRp) || 0;
+      const b = Number(isOperator ? r.jualBerasKg : r.totalKeluarRp) || 0;
+      const label = String(r.bulanTahun || '').split(' ')[0].slice(0,3);
+      const fmt = v => isOperator ? kg(v) : rp(v);
+      return `<div class="chart-row"><span>${label}</span><div class="chart-bars">
+        <div class="chart-track"><div class="chart-bar" style="width:${Math.max(0,a/maxValue*100)}%"></div></div>
+        <div class="chart-track"><div class="chart-bar secondary" style="width:${Math.max(0,b/maxValue*100)}%"></div></div>
+      </div><span class="chart-value">${fmt(a)}<br>${fmt(b)}</span></div>`;
+    }).join('') : '<p style="color:var(--muted);font-size:.82rem">Belum ada data rekap untuk tahun ini.</p>';
+
+    document.getElementById('stockIn').textContent = kg(total('totalBawonKg'));
+    document.getElementById('stockSold').textContent = kg(total('jualBerasKg'));
+    document.getElementById('stockBalance').textContent = kg(latestStock);
+  }
+
+  function applyTransactionFilters() {
+    const q = (document.getElementById('filterTrxSearch').value || '').toLowerCase().trim();
+    const kategori = document.getElementById('filterTrxKategori').value;
+    const tanggal = document.getElementById('filterTrxDate').value;
+    const filtered = cachedTransaksi.filter(t => {
+      const haystack = [t.kategori,t.pihak,t.keterangan,t.diinputOleh,t.tanggal].join(' ').toLowerCase();
+      return (!q || haystack.includes(q)) && (!kategori || t.kategori === kategori) && (!tanggal || t.tanggal === tanggal);
+    });
+    renderTransaksi(filtered);
+  }
+
+  function clearTransactionFilters() {
+    document.getElementById('filterTrxSearch').value = '';
+    document.getElementById('filterTrxKategori').value = '';
+    document.getElementById('filterTrxDate').value = '';
+    renderTransaksi(cachedTransaksi);
+  }
+
+  function exportTransaksiCSV() {
+    const rows = Array.from(document.querySelectorAll('#tbodyTrx tr')).filter(tr => tr.children.length > 1);
+    if (!rows.length || (rows.length === 1 && rows[0].innerText.includes('Belum ada transaksi'))) {
+      alert('Tidak ada transaksi untuk diekspor.'); return;
+    }
+    const headers = ['Tanggal','Kategori','Pihak','Catatan','Berat (Kg)','Harga','Nominal','Input Oleh'];
+    const csvRows = [headers, ...rows.map(tr => Array.from(tr.children).slice(0,8).map(td => td.innerText.trim()))];
+    const csv = '\ufeff' + csvRows.map(row => row.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(';')).join('\r\n');
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'Transaksi_CV_Rahayu_' + document.getElementById('filterTahun').value + '.csv';
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  }
+
+  function renderTransaksi(list) {
+    const tbody = document.getElementById('tbodyTrx');
+    const showAksi = currentPermissions.canEdit || currentPermissions.canDelete;
+    document.getElementById('thAksi').classList.toggle('hidden', !showAksi);
+
+    if (list.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--muted);">Belum ada transaksi pada tahun ini.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = list.map(t => {
+      let aksiHtml = '';
+      if (showAksi) {
+        const btnEdit = currentPermissions.canEdit
+          ? `<button class="btn-info" onclick="openEditModal('${t.id}')">Edit</button>` : '';
+        const btnDel = currentPermissions.canDelete
+          ? `<button class="btn-danger" style="margin-left:4px;" onclick="deleteTransaksi('${t.id}')">Hapus</button>` : '';
+        aksiHtml = `<td>${btnEdit}${btnDel}</td>`;
+      }
+
+      return `
+        <tr>
+          <td>${t.tanggal}</td>
+          <td><strong>${t.kategori}</strong></td>
+          <td>${t.pihak}</td>
+          <td>${t.keterangan || '-'}</td>
+          <td class="num">${t.kg ? kg(t.kg) : '-'}</td>
+          <td class="num">${t.harga ? rp(t.harga) : '-'}</td>
+          <td class="num">${t.nominal ? rp(t.nominal) : '-'}</td>
+          <td>${t.diinputOleh || '-'}</td>
+          ${aksiHtml}
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderRekapBulanan(rows) {
+    if (currentUser.role === 'Operator') {
+      const tbody = document.getElementById('tbodyBulanOp');
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.bulanTahun}</strong></td>
+          <td class="num">${kg(r.totalBawonKg)}</td>
+          <td class="num">${rp(r.hargaBerasRp)}</td>
+          <td class="num">${rp(r.gajiTetapTotalRp)}</td>
+          <td class="num">${rp(r.gajiPerbawonTotalRp)}</td>
+          <td class="num pos">${rp(r.estimasiHakPerKaryawanRp)}</td>
+          <td class="num">${kg(r.jualBerasKg)}</td>
+          <td class="num">${kg(r.sisaBawonKg)}</td>
+        </tr>
+      `).join('');
+    } else {
+      const tbody = document.getElementById('tbodyBulanFull');
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.bulanTahun}</strong></td>
+          <td class="num">${kg(r.totalBawonKg)}</td>
+          <td class="num">${rp(r.hargaBerasRp)}</td>
+          <td class="num">${rp(r.masukRp)}</td>
+          <td class="num">${rp(r.gajiTetapKaryawanRp)}</td>
+          <td class="num">${rp(r.rokokRp)}</td>
+          <td class="num">${rp(r.gajiPerbawonKaryawanRp)}</td>
+          <td class="num">${rp(r.biayaOperasiRp)}</td>
+          <td class="num">${rp(r.biayaPerawatanRp)}</td>
+          <td class="num">${rp(r.uangKeluarRp)}</td>
+          <td class="num">${rp(r.berasPakdeRp)}</td>
+          <td class="num">${rp(r.berasMujibRp)}</td>
+          <td class="num">${rp(r.totalKeluarRp)}</td>
+          <td class="num ${r.totalSelisihRp < 0 ? 'neg' : 'pos'}">${rp(r.totalSelisihRp)}</td>
+          <td class="num ${r.labaPerOwnerRp < 0 ? 'neg' : 'pos'}">${rp(r.labaPerOwnerRp)}</td>
+          <td class="num">${kg(r.jualBerasKg)}</td>
+          <td class="num">${kg(r.sisaBawonKg)}</td>
+        </tr>
+      `).join('');
+    }
+  }
+
+  function renderRekapTahunan(rows) {
+    const tbody = document.getElementById('tbodyTahun');
+    if (!tbody) return;
+    tbody.innerHTML = rows.map(r => `
+      <tr style="${r.tahun === 'TOTAL KESELURUHAN' ? 'font-weight:700; background:#ecfdf5;' : ''}">
+        <td>${r.tahun}</td>
+        <td class="num">${kg(r.totalBawonKg)}</td>
+        <td class="num">${rp(r.pemasukanRp)}</td>
+        <td class="num">${rp(r.pengeluaranRp)}</td>
+        <td class="num ${r.totalSelisihRp < 0 ? 'neg' : 'pos'}">${rp(r.totalSelisihRp)}</td>
+        <td class="num ${r.labaPerOwnerRp < 0 ? 'neg' : 'pos'}">${rp(r.labaPerOwnerRp)}</td>
+        <td class="num">${kg(r.sisaBawonKg)}</td>
+      </tr>
+    `).join('');
+  }
+
+  function openEditModal(id) {
+    const trx = cachedTransaksi.find(item => item.id === id);
+    if (!trx) return;
+    document.getElementById('editId').value = trx.id;
+    document.getElementById('editTanggal').value = trx.tanggal;
+    document.getElementById('editKategori').value = trx.kategori;
+    document.getElementById('editPihak').value = trx.pihak;
+    document.getElementById('editKg').value = trx.kg || '';
+    document.getElementById('editHarga').value = trx.harga || '';
+    document.getElementById('editNominal').value = trx.nominal || '';
+    document.getElementById('editKet').value = trx.keterangan || '';
+    document.getElementById('editModal').classList.remove('hidden');
+  }
+
+  function closeEditModal() {
+    document.getElementById('editModal').classList.add('hidden');
+  }
+
+  async function saveEditTransaksi() {
+    const btn = document.getElementById('btnSaveEdit');
+    btn.disabled = true;
+    btn.textContent = 'Menyimpan...';
+
+    try {
+      const resp = await callApi({
+        action: 'editTransaksi',
+        username: currentUser.username,
+        pin: currentUser.pin,
+        data: {
+          id: document.getElementById('editId').value,
+          tanggal: document.getElementById('editTanggal').value,
+          kategori: document.getElementById('editKategori').value,
+          pihak: document.getElementById('editPihak').value,
+          kg: Number(document.getElementById('editKg').value) || 0,
+          harga: Number(document.getElementById('editHarga').value) || 0,
+          nominal: Number(document.getElementById('editNominal').value) || 0,
+          keterangan: document.getElementById('editKet').value.trim()
         }
+      });
 
-        function saveScriptUrl() {
-            const url = document.getElementById("scriptUrlInput").value.trim();
-            if (!url) return alert("Masukkan URL yang valid!");
-            localStorage.setItem("CV_RAHAYU_SCRIPT_URL", url);
-            SCRIPT_URL = url;
-            alert("URL berhasil disimpan!");
-            showLogin();
-        }
+      if (resp.status === 'ok') {
+        closeEditModal();
+        await loadDashboard();
+        alert(resp.message);
+      } else {
+        alert(resp.message);
+      }
+    } catch (err) {
+      alert('Gagal menyimpan perubahan: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Simpan Perubahan';
+    }
+  }
 
-        function showLogin() {
-            document.getElementById("configSection").classList.add("hidden");
-            document.getElementById("loginSection").classList.remove("hidden");
-            document.getElementById("dashboardSection").classList.add("hidden");
-        }
-
-        async function handleLogin(e) {
-            e.preventDefault();
-            const u = document.getElementById("usernameInput").value.trim();
-            const p = document.getElementById("passwordInput").value.trim();
-            const btn = document.getElementById("btnLogin");
-
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Memeriksa...`;
-
-            try {
-                const res = await fetch(SCRIPT_URL, {
-                    method: "POST",
-                    body: JSON.stringify({ action: "login", username: u, password: p })
-                });
-                const data = await res.json();
-
-                if (data.status === "success") {
-                    currentUser = data.user;
-                    setupDashboard();
-                } else {
-                    alert(data.message || "Login gagal!");
-                }
-            } catch (err) {
-                alert("Gagal terhubung ke Google Sheets.");
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<span>Masuk Aplikasi</span>`;
-            }
-        }
-
-        function setupDashboard() {
-            document.getElementById("loginSection").classList.add("hidden");
-            document.getElementById("dashboardSection").classList.remove("hidden");
-            
-            document.getElementById("userHeaderInfo").classList.remove("hidden");
-            document.getElementById("navUserName").innerText = currentUser.nama;
-            document.getElementById("navUserRole").innerText = "Role: " + currentUser.role;
-
-            const role = currentUser.role.toUpperCase();
-            document.getElementById("welcomeTitle").innerText = `Selamat Datang, ${currentUser.nama}`;
-
-            if (role.includes("OWNER")) {
-                document.getElementById("labelMenuLaporan").innerText = "Laporan Owner";
-            } else {
-                document.getElementById("labelMenuLaporan").innerText = "Rekap Semua Transaksi";
-            }
-
-            showMainDashboard();
-            loadAllData();
-        }
-
-        function showMainDashboard() {
-            document.getElementById("mainMenuGrid").classList.remove("hidden");
-            document.getElementById("subContentPanel").classList.add("hidden");
-            document.getElementById("backToMenuBtn").classList.add("hidden");
-        }
-
-        function openMenu(menuName) {
-            const role = currentUser.role.toUpperCase();
-
-            if (role === "OPERATOR" && (menuName === 'pengeluaran' || menuName === 'laporan')) {
-                return alert("Operator tidak memiliki akses ke menu ini!");
-            }
-
-            document.getElementById("mainMenuGrid").classList.add("hidden");
-            document.getElementById("subContentPanel").classList.remove("hidden");
-            document.getElementById("backToMenuBtn").classList.remove("hidden");
-
-            document.getElementById("panelPenjualan").classList.add("hidden");
-            document.getElementById("panelPengeluaran").classList.add("hidden");
-            document.getElementById("panelStok").classList.add("hidden");
-            document.getElementById("panelLaporan").classList.add("hidden");
-
-            if (menuName === 'penjualan') {
-                document.getElementById("panelPenjualan").classList.remove("hidden");
-            } else if (menuName === 'pengeluaran') {
-                document.getElementById("panelPengeluaran").classList.remove("hidden");
-            } else if (menuName === 'stok') {
-                document.getElementById("panelStok").classList.remove("hidden");
-            } else if (menuName === 'laporan') {
-                document.getElementById("panelLaporan").classList.remove("hidden");
-            }
-        }
-
-        function logout() {
-            currentUser = null;
-            document.getElementById("userHeaderInfo").classList.add("hidden");
-            document.getElementById("usernameInput").value = "";
-            document.getElementById("passwordInput").value = "";
-            showLogin();
-        }
-
-        // --- SUBMIT TRANSAKSI ---
-        async function sendDataToSheet(sheetName, rowArray) {
-            try {
-                const res = await fetch(SCRIPT_URL, {
-                    method: "POST",
-                    body: JSON.stringify({ action: "addRow", sheetName: sheetName, data: rowArray })
-                });
-                const data = await res.json();
-                if (data.status === "success") {
-                    alert("Data berhasil disimpan!");
-                    loadAllData();
-                    showMainDashboard();
-                } else {
-                    alert("Gagal: " + data.message);
-                }
-            } catch (err) {
-                alert("Terjadi kesalahan jaringan!");
-            }
-        }
-
-        function submitPenjualan(e) {
-            e.preventDefault();
-            const tgl = document.getElementById("pjTanggal").value;
-            const item = document.getElementById("pjItem").value;
-            const harga = Number(document.getElementById("pjHarga").value);
-            const qty = Number(document.getElementById("pjQty").value);
-            const total = harga * qty;
-            const id = "PJ-" + Date.now().toString().slice(-4);
-            sendDataToSheet("PENJUALAN", [id, tgl, item, harga, qty, total]);
-        }
-
-        function submitPengeluaran(e) {
-            e.preventDefault();
-            const tgl = document.getElementById("pgTanggal").value;
-            const kategori = document.getElementById("pgKategori").value;
-            const keterangan = document.getElementById("pgItem").value;
-            const total = document.getElementById("pgTotal").value;
-            const id = "PG-" + Date.now().toString().slice(-4);
-            
-            sendDataToSheet("PENGELUARAN", [id, tgl, kategori, keterangan, total]);
-        }
-
-        function submitBerasMasuk(e) {
-            e.preventDefault();
-            const tgl = document.getElementById("bmTanggal").value;
-            const qty = document.getElementById("bmQty").value;
-            const id = "BM-" + Date.now().toString().slice(-4);
-            sendDataToSheet("PEMASUKAN", [id, "BERAS MASUK", tgl, qty]);
-        }
-
-        function submitBerasKeluar(e) {
-            e.preventDefault();
-            const tgl = document.getElementById("bkTanggal").value;
-            const jenis = document.getElementById("bkJenis").value;
-            const qty = document.getElementById("bkQty").value;
-            const id = "BK-" + Date.now().toString().slice(-4);
-            sendDataToSheet("BERAS_KELUAR", [id, tgl, jenis, qty]);
-        }
-
-        // --- FETCH & LOAD DATA ---
-        async function loadAllData() {
-            try {
-                const res = await fetch(SCRIPT_URL, {
-                    method: "POST",
-                    body: JSON.stringify({ action: "getData" })
-                });
-                const data = await res.json();
-                if (data.status === "success") {
-                    globalPayload = data.payload;
-                    renderOwnerReport(globalPayload.rekapLaba);
-                    renderStokTable(globalPayload.berasKeluar);
-                    renderAllRekapTables(globalPayload);
-                }
-            } catch (err) {
-                console.error("Gagal memuat data", err);
-            }
-        }
-
-        function renderOwnerReport(rekapData) {
-            if (!rekapData || rekapData.length <= 1) return;
-            const tbody = document.getElementById("rekapTableBody");
-            tbody.innerHTML = "";
-
-            for (let i = 1; i < rekapData.length; i++) {
-                const row = rekapData[i];
-                if (!row[1] || row[0] === "JML") continue;
-                tbody.innerHTML += `
-                    <tr>
-                        <td class="p-2">${row[0] || ''}</td>
-                        <td class="p-2 font-semibold">${row[1] || ''}</td>
-                        <td class="p-2">${row[2] || 'Rp 0'}</td>
-                        <td class="p-2">${row[3] || 'Rp 0'}</td>
-                        <td class="p-2">${row[4] || 'Rp 0'}</td>
-                        <td class="p-2 font-bold text-emerald-700">${row[5] || 'Rp 0'}</td>
-                    </tr>
-                `;
-            }
-
-            const lastRow = rekapData[rekapData.length - 1];
-            if (lastRow) {
-                document.getElementById("displayTotalLaba").innerText = lastRow[4] || "Rp 0";
-                document.getElementById("displayLabaBersihOwner").innerText = lastRow[5] || "Rp 0";
-            }
-        }
-
-        function renderStokTable(bkData) {
-            const container = document.getElementById("stokTableContainer");
-            if (!bkData || bkData.length <= 1) {
-                container.innerHTML = `<p class="text-slate-400 text-center py-2">Belum ada data beras keluar.</p>`;
-                return;
-            }
-
-            let html = `<table class="w-full text-left text-xs">
-                <thead class="bg-slate-100 uppercase text-slate-500 border-b">
-                    <tr>
-                        <th class="p-2">ID</th>
-                        <th class="p-2">Tanggal</th>
-                        <th class="p-2">Jenis Keluar</th>
-                        <th class="p-2">Qty (Kg)</th>
-                        <th class="p-2 text-center">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">`;
-
-            for (let i = 1; i < bkData.length; i++) {
-                const r = bkData[i];
-                html += `<tr>
-                    <td class="p-2 font-mono">${r[0]}</td>
-                    <td class="p-2">${r[1]}</td>
-                    <td class="p-2 font-semibold">${r[2]}</td>
-                    <td class="p-2">${r[3]} Kg</td>
-                    <td class="p-2 text-center">
-                        ${currentUser.role.toUpperCase() === 'ADMIN' ? `
-                            <button onclick="editRowData('BERAS_KELUAR', ${i+1})" class="text-blue-600 hover:text-blue-800 mr-2" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                            <button onclick="deleteRowData('BERAS_KELUAR', ${i+1})" class="text-rose-600 hover:text-rose-800" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-                        ` : '<span class="text-slate-400">-</span>'}
-                    </td>
-                </tr>`;
-            }
-            html += `</tbody></table>`;
-            container.innerHTML = html;
-        }
-
-        function filterStokData() {
-            const filterVal = document.getElementById("filterDate").value;
-            if (!filterVal || !globalPayload) return loadAllData();
-
-            const bk = globalPayload.berasKeluar;
-            const filtered = [bk[0]];
-            for (let i = 1; i < bk.length; i++) {
-                if (String(bk[i][1]).includes(filterVal)) {
-                    filtered.push(bk[i]);
-                }
-            }
-            renderStokTable(filtered);
-        }
-
-        // --- TAB & RENDER SEMUA TAB REKAP ---
-        function switchRekapTab(tab) {
-            const tabs = ['laba', 'penjualan', 'pengeluaran', 'stok'];
-            tabs.forEach(t => {
-                document.getElementById(`rekapContent${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.add('hidden');
-                document.getElementById(`tabRekap${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.remove('border-emerald-600', 'text-emerald-700');
-                document.getElementById(`tabRekap${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.add('border-transparent', 'text-slate-500');
-            });
-
-            document.getElementById(`rekapContent${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.remove('hidden');
-            document.getElementById(`tabRekap${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.add('border-emerald-600', 'text-emerald-700');
-            document.getElementById(`tabRekap${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.remove('border-transparent', 'text-slate-500');
-        }
-
-        function renderAllRekapTables(payload) {
-            // Rekap Penjualan
-            const pj = payload.penjualan;
-            const pjBody = document.getElementById("rekapPenjualanBody");
-            if (pj && pj.length > 1) {
-                pjBody.innerHTML = "";
-                for (let i = 1; i < pj.length; i++) {
-                    pjBody.innerHTML += `<tr><td class="p-2 font-mono">${pj[i][0]}</td><td class="p-2">${pj[i][1]}</td><td class="p-2">${pj[i][2]}</td><td class="p-2">${pj[i][3]}</td><td class="p-2">${pj[i][4]} Kg</td><td class="p-2 font-semibold">Rp ${Number(pj[i][5]||0).toLocaleString('id-ID')}</td></tr>`;
-                }
-            }
-
-            // Rekap Pengeluaran
-            const pg = payload.pengeluaran;
-            const pgBody = document.getElementById("rekapPengeluaranBody");
-            if (pg && pg.length > 1) {
-                pgBody.innerHTML = "";
-                for (let i = 1; i < pg.length; i++) {
-                    pgBody.innerHTML += `<tr><td class="p-2 font-mono">${pg[i][0]}</td><td class="p-2">${pg[i][1]}</td><td class="p-2 font-semibold">${pg[i][2]}</td><td class="p-2">${pg[i][3]}</td><td class="p-2">Rp ${Number(pg[i][4]||0).toLocaleString('id-ID')}</td></tr>`;
-                }
-            }
-
-            // Rekap Beras Masuk
-            const bm = payload.pemasukan;
-            const bmBody = document.getElementById("rekapBerasMasukBody");
-            if (bm && bm.length > 1) {
-                bmBody.innerHTML = "";
-                for (let i = 1; i < bm.length; i++) {
-                    bmBody.innerHTML += `<tr><td class="p-2 font-mono">${bm[i][0]}</td><td class="p-2">${bm[i][1]}</td><td class="p-2">${bm[i][2]}</td><td class="p-2">${bm[i][3]} Kg</td></tr>`;
-                }
-            }
-
-            // Rekap Beras Keluar
-            const bk = payload.berasKeluar;
-            const bkBody = document.getElementById("rekapBerasKeluarBody");
-            if (bk && bk.length > 1) {
-                bkBody.innerHTML = "";
-                for (let i = 1; i < bk.length; i++) {
-                    bkBody.innerHTML += `<tr><td class="p-2 font-mono">${bk[i][0]}</td><td class="p-2">${bk[i][1]}</td><td class="p-2 font-semibold">${bk[i][2]}</td><td class="p-2">${bk[i][3]} Kg</td></tr>`;
-                }
-            }
-        }
-
-        // --- FILTER BULAN & TAHUN PADA REKAP ---
-        function applyFilterRekap() {
-            const bulan = document.getElementById("filterBulan").value;
-            const tahun = document.getElementById("filterTahun").value;
-
-            if (!globalPayload) return;
-
-            let filteredPayload = {
-                rekapLaba: globalPayload.rekapLaba,
-                penjualan: filterDataByDate(globalPayload.penjualan, 1, bulan, tahun),
-                pengeluaran: filterDataByDate(globalPayload.pengeluaran, 1, bulan, tahun),
-                pemasukan: filterDataByDate(globalPayload.pemasukan, 2, bulan, tahun),
-                berasKeluar: filterDataByDate(globalPayload.berasKeluar, 1, bulan, tahun)
-            };
-
-            renderAllRekapTables(filteredPayload);
-        }
-
-        function resetFilterRekap() {
-            document.getElementById("filterBulan").value = "";
-            document.getElementById("filterTahun").value = "";
-            if (globalPayload) {
-                renderAllRekapTables(globalPayload);
-            }
-        }
-
-       function filterDataByDate(dataArray, dateIndex, targetBulan, targetTahun) {
-            if (!dataArray || dataArray.length <= 1) return dataArray;
-            let result = [dataArray[0]]; // Simpan header
-
-            for (let i = 1; i < dataArray.length; i++) {
-                let row = dataArray[i];
-                let rawDate = String(row[dateIndex] || "");
-                
-                if (!rawDate) continue;
-
-                // Mengambil bagian tanggal saja (YYYY-MM-DD) sebelum huruf 'T' jika ada
-                let tglStr = rawDate.split('T')[0]; 
-                let parts = tglStr.split(/[-/]/); // Memecah berdasarkan '-' atau '/'
-
-                let tahunRow = "";
-                let bulanRow = "";
-
-                // Menyesuaikan posisi tahun dan bulan (mendukung YYYY-MM-DD atau DD-MM-YYYY)
-                if (parts[0].length === 4) {
-                    tahunRow = parts[0];
-                    bulanRow = parts[1];
-                } else if (parts.length >= 3) {
-                    tahunRow = parts[2];
-                    bulanRow = parts[1];
-                }
-
-                let matchBulan = true;
-                let matchTahun = true;
-
-                if (targetTahun && tahunRow !== targetTahun) {
-                    matchTahun = false;
-                }
-                if (targetBulan && bulanRow !== targetBulan) {
-                    matchBulan = false;
-                }
-
-                if (matchBulan && matchTahun) {
-                    result.push(row);
-                }
-            }
-            return result;
-        }
-
-        // --- FITUR EDIT & HAPUS (ADMIN) ---
-        async function deleteRowData(sheetName, rowIndex) {
-            if (!confirm("Yakin ingin menghapus data ini?")) return;
-            try {
-                const res = await fetch(SCRIPT_URL, {
-                    method: "POST",
-                    body: JSON.stringify({ action: "deleteRow", sheetName: sheetName, rowIndex: rowIndex })
-                });
-                const data = await res.json();
-                if (data.status === "success") {
-                    alert("Data berhasil dihapus!");
-                    loadAllData();
-                } else {
-                    alert("Gagal menghapus data.");
-                }
-            } catch (err) {
-                alert("Terjadi kesalahan jaringan.");
-            }
-        }
-
-        async function editRowData(sheetName, rowIndex) {
-            const newQty = prompt("Masukkan jumlah Qty (Kg) yang baru:");
-            if (newQty === null) return;
-
-            try {
-                const res = await fetch(SCRIPT_URL, {
-                    method: "POST",
-                    body: JSON.stringify({ action: "updateQty", sheetName: sheetName, rowIndex: rowIndex, newQty: newQty })
-                });
-                const data = await res.json();
-                if (data.status === "success") {
-                    alert("Data berhasil diperbarui!");
-                    loadAllData();
-                } else {
-                    alert("Gagal memperbarui data.");
-                }
-            } catch (err) {
-                alert("Terjadi kesalahan jaringan.");
-            }
-        }
-    </script>
+  async function deleteTransaksi(id) {
+    if (!confirm('Yakin ingin menghapus transaksi ini secara permanen?')) return;
+    try {
+      const resp = await callApi({
+        action: 'deleteTransaksi',
+        username: currentUser.username,
+        pin: currentUser.pin,
+        idTransaksi: id
+      });
+      if (resp.status === 'ok') {
+        await loadDashboard();
+        alert(resp.message);
+      } else {
+        alert(resp.message);
+      }
+    } catch (err) {
+      alert('Gagal menghapus transaksi: ' + err.message);
+    }
+  }
+</script>
 </body>
 </html>
