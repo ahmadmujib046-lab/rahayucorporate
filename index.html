@@ -6,284 +6,376 @@
   <title>CV. Rahayu - Pembukuan Gilingan Padi</title>
   <style>
     :root {
-      --primary: #1b5e20;
-      --primary-light: #2e7d32;
-      --accent: #f59e0b;
-      --bg: #f3f4f6;
+      --primary: #14532d;
+      --primary-mid: #176b45;
+      --primary-light: #16a34a;
+      --accent: #d6a84f;
+      --bg: #f4f8f5;
       --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --danger: #dc2626;
-      --info: #0284c7;
+      --text: #17231c;
+      --muted: #647469;
+      --border: #e2ebe5;
+      --danger: #dc4545;
+      --info: #2877a8;
+      --shadow: 0 8px 24px rgba(20, 55, 35, 0.06);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: radial-gradient(ellipse at 10% 0%, #e5f1e8 0, transparent 38%), var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    /* ===== LAYOUT MODE LOGIN (BELUM LOGIN) ===== */
+    .container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 0 16px 40px;
+    }
+
     .header {
-      background: var(--primary); color: #fff; padding: 16px 20px;
-      border-radius: 12px; display: flex; justify-content: space-between;
-      align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      margin: 0 -16px 24px;
+      padding: 20px 24px;
+      background: linear-gradient(115deg, #103d27 0%, #17613a 60%, #207948 100%);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 5px 20px rgba(16, 55, 37, 0.14);
     }
-    .header h1 { margin: 0; font-size: 1.25rem; }
-    .header small { opacity: 0.9; display: block; font-size: 0.8rem; }
+
+    .header:after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      right: -40px;
+      top: -140px;
+      pointer-events: none;
+    }
+
+    .header > div {
+      position: relative;
+      z-index: 1;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .header small {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: #d5eadb;
+    }
+
+    /* ===== LAYOUT MODE DASHBOARD (SUDAH LOGIN) ===== */
+    body.logged-in .container {
+      padding: 0 26px 42px 286px;
+    }
+
+    body.logged-in .header {
+      margin: 0 -26px 20px -286px;
+      padding: 18px 28px 18px 310px;
+      justify-content: space-between;
+      text-align: left;
+    }
+
     .badge {
-      background: rgba(255,255,255,0.2); padding: 4px 10px;
-      border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      background: #e7f4eb;
+      color: var(--primary-mid);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
     }
-    .card {
-      background: var(--card); border-radius: 12px; padding: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 16px;
+
+    /* ===== KARTU LOGIN PRESISI ===== */
+    #loginView {
+      width: 100%;
+      max-width: 420px;
+      margin: 36px auto;
+      padding: 32px 28px;
+      background: var(--card);
       border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 16px 42px rgba(20, 55, 35, 0.1);
     }
-    .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--primary); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: #374151; }
+
+    .login-logo {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 16px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #14532d, #258d4e);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(20, 83, 45, 0.22);
+    }
+
+    #loginView h2 {
+      margin: 0 0 6px;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #174b2d;
+    }
+
+    #loginView h2:before {
+      display: none;
+    }
+
+    .login-sub {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+
+    /* ===== KOMPONEN UMUM ===== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #174b2d;
+      letter-spacing: -0.015em;
+    }
+
+    .card h2:before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 17px;
+      border-radius: 4px;
+      background: var(--accent);
+      margin-right: 10px;
+      vertical-align: -3px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #425348;
+      margin-bottom: 6px;
+    }
+
     input, select {
-      width: 100%; padding: 10px 12px; border: 1px solid #d1d5db;
-      border-radius: 8px; font-size: 0.95rem; background: #fff;
+      width: 100%;
+      min-height: 43px;
+      padding: 10px 13px;
+      border: 1px solid #d7e2d9;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      color: #203328;
+      background: #fbfdfb;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    input:focus, select:focus { outline: 2px solid var(--primary-light); border-color: transparent; }
+
+    input:hover, select:hover { border-color: #9fbea8; }
+    input:focus, select:focus {
+      outline: 0;
+      border-color: #269454;
+      box-shadow: 0 0 0 3px rgba(38, 148, 84, 0.13);
+    }
+
     button {
-      padding: 10px 16px; border: none; border-radius: 8px; font-weight: 600;
-      cursor: pointer; font-size: 0.92rem; transition: opacity 0.15s;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
     }
-    button:hover { opacity: 0.9; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-secondary { background: #e5e7eb; color: #1f2937; }
-    .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 0.8rem; }
-    .btn-info { background: var(--info); color: #fff; padding: 6px 10px; font-size: 0.8rem; }
-    .btn-warning { background: var(--accent); color: #fff; }
 
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .tab-btn {
-      background: #e5e7eb; color: #374151; border-radius: 8px; padding: 9px 14px;
+    button:not(:disabled):hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 12px rgba(20, 55, 35, 0.12);
     }
-    .tab-btn.active { background: var(--primary); color: #fff; }
 
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-    th { background: #f9fafb; font-weight: 700; color: #374151; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary-mid); color: #fff; box-shadow: 0 4px 10px rgba(22, 107, 59, 0.16); }
+    .btn-secondary { background: #edf2ee; color: #34463a; border: 1px solid #dce6de; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 0.78rem; }
+    .btn-info { background: var(--info); color: #fff; padding: 6px 10px; font-size: 0.78rem; }
+    .btn-warning { background: #d99b24; color: #fff; }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 5px;
+      background: #eaf5ee;
+      border: 1px solid #dcebe1;
+      border-radius: 12px;
+      width: max-content;
+      max-width: 100%;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn { background: transparent; color: #506257; border-radius: 8px; padding: 9px 15px; }
+    .tab-btn.active { background: var(--primary-mid); color: #fff; box-shadow: 0 2px 8px rgba(22, 60, 36, 0.12); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.82rem; min-width: 760px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid #edf1ee; text-align: left; white-space: nowrap; }
+    th { background: #f2f7f3; font-weight: 700; color: #405448; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #f8fbf8; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
-    .neg { color: var(--danger); font-weight: 600; }
-    .pos { color: var(--primary); font-weight: 600; }
+    .neg { color: #d33c3c; font-weight: 600; }
+    .pos { color: #168044; font-weight: 600; }
 
-    .alert {
-      padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 12px;
-    }
-    .alert-offline { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
-    .alert-info { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+    .alert { padding: 12px 15px; border-radius: 12px; font-size: 0.84rem; margin-bottom: 14px; }
+    .alert-offline { background: #fff7e5; color: #895d0c; border: 1px solid #f0d99f; }
+    .alert-info { background: #edf7ff; color: #205d7e; border: 1px solid #c9e4f4; }
     .hidden { display: none !important; }
+
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
-      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      position: fixed; inset: 0; background: rgba(13, 35, 22, 0.5);
+      backdrop-filter: blur(4px); display: flex; align-items: center;
+      justify-content: center; padding: 16px; z-index: 50;
     }
-    .modal { background: #fff; border-radius: 12px; padding: 20px; width: 100%; max-width: 480px; }
+    .modal { background: #fff; border-radius: 16px; padding: 22px; width: 100%; max-width: 560px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2); }
 
-  /* ===== REDESAIN PROFESIONAL CV RAHAYU ===== */
-  :root{
-    --primary:#14532d;--primary-light:#16a34a;--accent:#d6a84f;
-    --bg:#f4f7f5;--card:#ffffff;--text:#17231c;--muted:#647469;
-    --border:#e3ebe5;--danger:#dc4545;--info:#2877a8;
-    --shadow:0 8px 28px rgba(20,55,35,.07);
-  }
-  body{
-    background:radial-gradient(ellipse at 10% 0%,#e5f1e8 0,transparent 34%),var(--bg);
-    color:var(--text);font-size:14px;line-height:1.55;
-  }
-  .container{max-width:1440px;padding:28px 30px 48px}
-  .header{
-    position:relative;overflow:hidden;min-height:126px;padding:26px 30px;
-    border-radius:20px;background:linear-gradient(115deg,#103d27 0%,#17613a 58%,#25804a 100%);
-    box-shadow:0 14px 32px rgba(17,75,42,.18);margin-bottom:22px;
-  }
-  .header:after{
-    content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(255,255,255,.12);
-    border-radius:50%;right:5%;top:-170px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025);
-  }
-  .header h1{font-size:clamp(1.2rem,2vw,1.75rem);font-weight:800;letter-spacing:-.035em}
-  .header small{font-size:.9rem;color:#d5eadb;margin-top:5px}
-  .header>div{position:relative;z-index:1}
-  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.2);padding:7px 13px}
-  .card{
-    border:1px solid var(--border);border-radius:17px;padding:22px;
-    box-shadow:var(--shadow);margin-bottom:20px;transition:box-shadow .2s,border-color .2s;
-  }
-  .card h2{font-size:1.08rem;font-weight:800;color:#174b2d;letter-spacing:-.015em;margin-bottom:17px}
-  .card h2:before{content:"";display:inline-block;width:4px;height:18px;border-radius:4px;background:var(--accent);margin-right:10px;vertical-align:-3px}
-  .grid-2,.grid-3{gap:16px}
-  label{font-size:.8rem;font-weight:700;color:#425348;margin-bottom:7px}
-  input,select{
-    min-height:43px;padding:10px 13px;border:1px solid #d7e2d9;border-radius:10px;
-    color:#203328;background:#fbfdfb;transition:border-color .15s,box-shadow .15s;
-  }
-  input:hover,select:hover{border-color:#9fbea8}
-  input:focus,select:focus{outline:0;border-color:#269454;box-shadow:0 0 0 3px rgba(38,148,84,.13)}
-  button{border-radius:10px;padding:10px 16px;font-weight:700;transition:transform .15s,box-shadow .15s,background .15s}
-  button:not(:disabled):hover{opacity:1;transform:translateY(-1px);box-shadow:0 5px 12px rgba(20,55,35,.12)}
-  .btn-primary{background:linear-gradient(135deg,#176b3b,#20884d);box-shadow:0 4px 10px rgba(22,107,59,.16)}
-  .btn-secondary{background:#edf2ee;color:#34463a;border:1px solid #dce6de}
-  .btn-warning{background:#d99b24;color:#fff}
-  .tabs{
-    gap:9px;padding:7px;background:#e9f0eb;border:1px solid #dce7df;
-    border-radius:14px;width:max-content;max-width:100%;margin-bottom:20px;
-  }
-  .tab-btn{background:transparent;color:#506257;padding:10px 17px;border-radius:9px}
-  .tab-btn.active{background:#fff;color:#14532d;box-shadow:0 2px 9px rgba(22,60,36,.1)}
-  .table-wrap{border:1px solid var(--border);border-radius:12px;background:#fff}
-  table{font-size:.82rem;border-collapse:separate;border-spacing:0;min-width:760px}
-  th,td{padding:12px 13px;border-bottom:1px solid #edf1ee}
-  th{background:#f2f7f3;color:#405448;font-size:.74rem;text-transform:uppercase;letter-spacing:.045em}
-  thead th:first-child{border-top-left-radius:11px}
-  thead th:last-child{border-top-right-radius:11px}
-  tbody tr:last-child td{border-bottom:0}
-  tbody tr:hover{background:#f8fbf8}
-  td strong{color:#264b34}
-  .num{font-variant-numeric:tabular-nums}
-  .pos{color:#168044}.neg{color:#d33c3c}
-  .alert{border-radius:12px;padding:13px 16px}
-  .alert-offline{background:#fff7e5;color:#895d0c;border-color:#f0d99f}
-  .alert-info{background:#edf7ff;color:#205d7e;border-color:#c9e4f4}
-  #loginView{
-    max-width:460px!important;margin:64px auto!important;padding:30px;
-    border-radius:22px;box-shadow:0 18px 50px rgba(20,55,35,.12);
-  }
-  #loginView h2{font-size:1.35rem}
-  #loginView h2:before{display:none}
-  #loginView:before{
-    content:"CR";display:grid;place-items:center;width:54px;height:54px;margin-bottom:18px;
-    color:#fff;font-size:1.1rem;font-weight:900;letter-spacing:.04em;border-radius:16px;
-    background:linear-gradient(135deg,#14532d,#299653);box-shadow:0 7px 16px rgba(20,83,45,.2)
-  }
-  #filterTahun{font-weight:700;color:#174b2d;background:#f7fbf8}
-  #formInputCard{border-top:4px solid #1d8549}
-  #btnSimpanTrx{min-width:190px}
-  .modal-backdrop{backdrop-filter:blur(5px);background:rgba(13,35,22,.48)}
-  .modal{max-width:620px;border-radius:18px;padding:25px;box-shadow:0 24px 70px rgba(0,0,0,.2)}
-  .hidden{display:none!important}
-  @media(max-width:700px){
-    .container{padding:14px 12px 32px}
-    .header{padding:21px 19px;border-radius:15px;min-height:unset}
-    .header>div:last-child{width:100%;justify-content:space-between}
-    .card{padding:17px;border-radius:14px}
-    .tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}
-    .tab-btn{padding:10px 8px;font-size:.82rem}
-    .grid-2,.grid-3{grid-template-columns:1fr}
-    #loginView{margin:30px auto!important;padding:23px}
-    #btnSimpanTrx{width:100%}
-    #formInputCard>div:last-child{text-align:stretch!important}
-  }
-  @media print{
-    body{background:#fff}.container{max-width:none;padding:0}
-    .header{background:#14532d!important;print-color-adjust:exact}
-    button,.tabs,#formInputCard,#offlineBanner{display:none!important}
-    .card{box-shadow:none;break-inside:avoid}
-  }
+    /* ===== SIDEBAR ===== */
+    .rahayu-sidebar {
+      position: fixed; z-index: 20; left: 0; top: 0; bottom: 0; width: 260px;
+      padding: 24px 16px; background: #123f2c; color: #fff;
+      display: flex; flex-direction: column;
+    }
+    .rahayu-brand { display: flex; align-items: center; gap: 11px; padding: 0 8px 22px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+    .rahayu-logo { width: 40px; height: 40px; border-radius: 12px; background: #e9f5ec; color: #176b45; display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
+    .rahayu-brand b { display: block; font-size: 16px; letter-spacing: 0.4px; }
+    .rahayu-brand small { display: block; color: #b9d1c3; font-size: 10px; margin-top: 2px; }
+    .rahayu-nav-label { font-size: 10px; letter-spacing: 1.4px; color: #9ab9a7; margin: 22px 10px 8px; }
+    .rahayu-nav { display: grid; gap: 4px; }
+    .rahayu-nav button {
+      width: 100%; border: 0; background: transparent; color: #d4e5da; text-align: left;
+      padding: 11px 12px; border-radius: 10px; font-size: 12.5px; display: flex; gap: 11px; align-items: center;
+    }
+    .rahayu-nav button span { width: 19px; text-align: center; font-size: 15px; }
+    .rahayu-nav button:hover, .rahayu-nav button.active { background: rgba(255, 255, 255, 0.12); color: #fff; transform: none; box-shadow: none; }
+    .rahayu-sidebar-foot { margin-top: auto; padding: 14px 9px 2px; color: #a9c5b4; font-size: 10px; line-height: 1.6; }
 
-  /* Dashboard, inventory summary and transaction tools */
-  .dashboard-section{margin-bottom:22px}
-  .dashboard-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:4px 2px 17px}
-  .dashboard-heading h2{font-size:1.45rem;letter-spacing:-.04em;margin:3px 0;color:#173d27}
-  .dashboard-heading p,.panel-heading p{margin:0;color:var(--muted);font-size:.84rem}
-  .eyebrow{font-size:.68rem;letter-spacing:.13em;font-weight:800;color:#b18432}
-  .dashboard-period,.panel-mark{font-size:.72rem;font-weight:800;color:#28623d;background:#eaf4ed;border:1px solid #d8e9dc;padding:7px 11px;border-radius:999px;white-space:nowrap}
-  .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}
-  .kpi-card{background:#fff;border:1px solid var(--border);border-radius:15px;padding:17px 18px;box-shadow:var(--shadow);min-width:0}
-  .kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#647469;font-size:.77rem;font-weight:700}
-  .kpi-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#edf6ef;color:#1d7542;font-size:1rem}
-  .kpi-value{display:block;margin-top:12px;font-size:clamp(1.1rem,1.8vw,1.55rem);font-weight:850;letter-spacing:-.04em;color:#193d29;overflow-wrap:anywhere}
-  .kpi-foot{font-size:.72rem;color:#829087;margin-top:4px}
-  .dashboard-lower{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:15px}
-  .dashboard-lower .card{margin:0}
-  .panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:18px}
-  .panel-heading h3{font-size:.98rem;margin:0 0 3px;color:#204b31}
-  .monthly-chart{display:grid;gap:10px}
-  .chart-row{display:grid;grid-template-columns:34px minmax(0,1fr) 86px;align-items:center;gap:9px;font-size:.72rem;color:#6b7a70}
-  .chart-bars{display:grid;gap:3px}
-  .chart-track{height:7px;background:#edf2ee;border-radius:20px;overflow:hidden}
-  .chart-bar{height:100%;border-radius:20px;background:linear-gradient(90deg,#1b7542,#48ae70);min-width:0}
-  .chart-bar.secondary{background:linear-gradient(90deg,#d5a548,#edc978)}
-  .chart-value{text-align:right;font-variant-numeric:tabular-nums;color:#4b5d50;font-size:.68rem}
-  .stock-icon{display:grid;place-items:center;width:33px;height:33px;border-radius:10px;background:#fbf4e6;color:#a77825;font-size:1.1rem}
-  .stock-total{padding:16px;border-radius:13px;background:linear-gradient(120deg,#14532d,#247d49);color:#fff}
-  .stock-total span{display:block;font-size:.76rem;color:#d8eadc}
-  .stock-total strong{display:block;font-size:1.65rem;margin-top:4px;letter-spacing:-.04em}
-  .stock-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
-  .stock-stats div{padding:12px;background:#f5f8f5;border:1px solid #e7eee8;border-radius:11px}
-  .stock-stats span{display:block;font-size:.7rem;color:#718076}
-  .stock-stats strong{display:block;margin-top:4px;color:#244b32;font-size:1rem}
-  .stock-note{font-size:.7rem;line-height:1.5;color:#829087;margin:8px 0 0}
-  .history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-  .history-heading h2{margin:0}
-  .history-actions{display:flex;gap:7px;flex-wrap:wrap}
-  .history-actions button,.filter-toolbar button{font-size:.76rem;padding:8px 11px}
-  .filter-toolbar{display:grid;grid-template-columns:minmax(180px,1.5fr) minmax(150px,1fr) minmax(140px,.8fr) auto;gap:9px;margin-bottom:13px}
-  .filter-toolbar input,.filter-toolbar select{min-height:39px;font-size:.8rem}
-  @media(max-width:900px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-lower{grid-template-columns:1fr}}
-  @media(max-width:620px){
-    .dashboard-heading{align-items:flex-start;flex-direction:column}
-    .kpi-grid{gap:9px}.kpi-card{padding:13px}
-    .kpi-value{font-size:1.12rem}
-    .filter-toolbar{grid-template-columns:1fr 1fr}
-    .filter-toolbar input[type=search]{grid-column:1/-1}
-    .history-heading{align-items:flex-start;flex-direction:column}
-    .chart-row{grid-template-columns:28px minmax(0,1fr) 72px}
-  }
-  @media print{
-    .dashboard-section{break-inside:avoid}
-    .filter-toolbar,.history-actions{display:none!important}
-  }
+    /* ===== EXECUTIVE DASHBOARD ===== */
+    .dashboard-section { margin-bottom: 20px; }
+    .dashboard-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin: 4px 2px 16px; }
+    .dashboard-heading h2 { font-size: 1.38rem; letter-spacing: -0.03em; margin: 2px 0; color: #173d27; }
+    .dashboard-heading p, .panel-heading p { margin: 0; color: var(--muted); font-size: 0.82rem; }
+    .eyebrow { font-size: 0.68rem; letter-spacing: 0.12em; font-weight: 800; color: #b18432; }
+    .dashboard-period, .panel-mark { font-size: 0.72rem; font-weight: 800; color: #28623d; background: #eaf4ed; border: 1px solid #d8e9dc; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #647469; font-size: 0.76rem; font-weight: 700; }
+    .kpi-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #edf6ef; color: #1d7542; font-size: 0.95rem; }
+    .kpi-value { display: block; margin-top: 10px; font-size: clamp(1.05rem, 1.7vw, 1.45rem); font-weight: 800; letter-spacing: -0.03em; color: #193d29; overflow-wrap: anywhere; }
+    .kpi-foot { font-size: 0.71rem; color: #829087; margin-top: 4px; }
+    .dashboard-lower { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: 14px; }
+    .dashboard-lower .card { margin: 0; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 16px; }
+    .panel-heading h3 { font-size: 0.96rem; margin: 0 0 3px; color: #204b31; }
+    .monthly-chart { display: grid; gap: 9px; }
+    .chart-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) 84px; align-items: center; gap: 8px; font-size: 0.72rem; color: #6b7a70; }
+    .chart-bars { display: grid; gap: 3px; }
+    .chart-track { height: 7px; background: #edf2ee; border-radius: 20px; overflow: hidden; }
+    .chart-bar { height: 100%; border-radius: 20px; background: linear-gradient(90deg, #1b7542, #48ae70); }
+    .chart-bar.secondary { background: linear-gradient(90deg, #d5a548, #edc978); }
+    .chart-value { text-align: right; font-variant-numeric: tabular-nums; color: #4b5d50; font-size: 0.67rem; }
+    .stock-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: #fbf4e6; color: #a77825; font-size: 1rem; }
+    .stock-total { padding: 15px; border-radius: 12px; background: linear-gradient(120deg, #14532d, #247d49); color: #fff; }
+    .stock-total span { display: block; font-size: 0.75rem; color: #d8eadc; }
+    .stock-total strong { display: block; font-size: 1.55rem; margin-top: 3px; letter-spacing: -0.03em; }
+    .stock-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .stock-stats div { padding: 11px; background: #f5f8f5; border: 1px solid #e7eee8; border-radius: 10px; }
+    .stock-stats span { display: block; font-size: 0.7rem; color: #718076; }
+    .stock-stats strong { display: block; margin-top: 3px; color: #244b32; font-size: 0.96rem; }
+    .stock-note { font-size: 0.7rem; line-height: 1.45; color: #829087; margin: 8px 0 0; }
+    .history-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .history-heading h2 { margin: 0; }
+    .history-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+    .history-actions button, .filter-toolbar button { font-size: 0.76rem; padding: 8px 11px; }
+    .filter-toolbar { display: grid; grid-template-columns: minmax(180px, 1.5fr) minmax(150px, 1fr) minmax(140px, 0.8fr) auto; gap: 9px; margin-bottom: 13px; }
+    .filter-toolbar input, .filter-toolbar select { min-height: 39px; font-size: 0.8rem; }
 
-  
-/* RAHAYU / PadiPro-inspired application shell */
-body{background:#f4f8f5!important;color:#203329!important}
-.container{max-width:none!important;width:100%!important;margin:0!important;padding:0 26px 42px 286px!important}
-.header{margin:0 -26px 18px -286px!important;padding:18px 28px 18px 310px!important;background:#123f2c!important;color:#fff!important;border:0!important;border-radius:0!important;box-shadow:0 5px 20px rgba(16,55,37,.12)}
-.header h1{color:#fff!important;font-size:20px!important;letter-spacing:.2px}
-.header small{color:#c3d9cb!important}
-#userHeaderInfo .badge{background:#e7f4eb!important;color:#176b45!important}
-.rahayu-sidebar{position:fixed;z-index:20;left:0;top:0;bottom:0;width:260px;padding:24px 16px;background:#123f2c;color:#fff;display:flex;flex-direction:column}
-.rahayu-brand{display:flex;align-items:center;gap:11px;padding:0 8px 24px;border-bottom:1px solid #ffffff24}
-.rahayu-logo{width:40px;height:40px;border-radius:12px;background:#e9f5ec;color:#176b45;display:grid;place-items:center;font-size:22px}
-.rahayu-brand b{display:block;font-size:17px;letter-spacing:.5px}.rahayu-brand small{display:block;color:#b9d1c3;font-size:10px;margin-top:3px}
-.rahayu-nav-label{font-size:10px;letter-spacing:1.4px;color:#9ab9a7;margin:24px 10px 9px}
-.rahayu-nav{display:grid;gap:4px}
-.rahayu-nav button{width:100%;border:0;background:transparent;color:#d4e5da;text-align:left;padding:12px;border-radius:10px;cursor:pointer;font-size:12px;display:flex;gap:11px;align-items:center}
-.rahayu-nav button span{width:19px;text-align:center;font-size:15px}
-.rahayu-nav button:hover,.rahayu-nav button.active{background:#ffffff1b;color:#fff}
-.rahayu-sidebar-foot{margin-top:auto;padding:15px 9px 2px;color:#a9c5b4;font-size:10px;line-height:1.7}
-.rahayu-main{min-width:0}
-#executiveDashboard{margin-top:4px}
-.dashboard-section,.card,.tabs,.table-card{border-radius:14px!important}
-.card{box-shadow:0 8px 24px rgba(29,65,45,.045)!important}
-.tabs{background:#eaf5ee!important;border:1px solid #dcebe1!important;padding:5px!important}
-.tab-btn.active{background:#176b45!important;color:#fff!important}
-button.btn-primary,.btn-primary{background:#176b45!important}
-button.btn-secondary,.btn-secondary{border-radius:9px!important}
-#loginView{margin:70px auto!important;box-shadow:0 12px 35px rgba(29,65,45,.09)!important;border:1px solid #e2ebe5!important}
-#offlineBanner{margin-top:14px}
-@media(max-width:760px){
- .rahayu-sidebar{width:66px;padding:15px 7px}
- .rahayu-brand{padding:0 4px 18px;justify-content:center}
- .rahayu-brand span:last-child,.rahayu-nav-label,.rahayu-sidebar-foot{display:none}
- .rahayu-nav button{justify-content:center;padding:13px 4px;font-size:0;min-height:42px}
- .rahayu-nav button span{font-size:17px;width:auto}
- .container{padding:0 12px 28px 78px!important}
- .header{margin:0 -12px 14px -78px!important;padding:15px 12px 15px 88px!important;gap:8px}
- .header h1{font-size:15px!important}
- #userHeaderInfo{flex-wrap:wrap}
-}
-@media print{
- .rahayu-sidebar{display:none!important}
- .container{padding:0!important}
- .header{margin:0!important;padding:10px!important;background:#fff!important;color:#000!important}
- .header h1,.header small{color:#000!important}
-}
+    /* ===== RESPONSIVE HP & TABLET ===== */
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dashboard-lower { grid-template-columns: 1fr; }
+    }
 
-</style>
+    @media (max-width: 760px) {
+      .rahayu-sidebar { width: 62px; padding: 14px 6px; }
+      .rahayu-brand { padding: 0 2px 16px; justify-content: center; }
+      .rahayu-brand span:last-child, .rahayu-nav-label, .rahayu-sidebar-foot { display: none; }
+      .rahayu-nav button { justify-content: center; padding: 12px 4px; font-size: 0; min-height: 42px; }
+      .rahayu-nav button span { font-size: 17px; width: auto; }
+
+      body.logged-in .container { padding: 0 12px 28px 74px; }
+      body.logged-in .header { margin: 0 -12px 14px -74px; padding: 14px 12px 14px 84px; gap: 8px; }
+      body.logged-in .header h1 { font-size: 14.5px; }
+
+      #loginView { margin: 24px auto; padding: 26px 20px; border-radius: 16px; }
+      .tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .tab-btn { padding: 9px 8px; font-size: 0.8rem; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      #btnSimpanTrx { width: 100%; }
+      #formInputCard > div:last-child { text-align: stretch !important; }
+      .filter-toolbar { grid-template-columns: 1fr 1fr; }
+      .filter-toolbar input[type=search] { grid-column: 1 / -1; }
+      .history-heading, .dashboard-heading { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media print {
+      .rahayu-sidebar, button, .tabs, #formInputCard, #offlineBanner, .filter-toolbar, .history-actions { display: none !important; }
+      body.logged-in .container { padding: 0 !important; }
+      body.logged-in .header { margin: 0 !important; padding: 10px !important; background: #fff !important; color: #000 !important; }
+      .header h1, .header small { color: #000 !important; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
 </head>
 <body>
 
@@ -306,15 +398,17 @@ button.btn-secondary,.btn-secondary{border-radius:9px!important}
     <button class="btn-warning" style="padding:4px 10px; font-size:0.8rem; margin-left:8px;" onclick="syncOfflineQueue()">Kirim Sekarang</button>
   </div>
 
-  <!-- LOGIN SECTION (HANYA USERNAME & PIN) -->
-  <div id="loginView" class="card" style="max-width: 400px; margin: 40px auto;">
+  <!-- LOGIN SECTION -->
+  <div id="loginView">
+    <div class="login-logo">CR</div>
     <h2>Masuk Sistem Pembukuan</h2>
-    <div style="margin-bottom:12px;">
+    <p class="login-sub">Silakan masukkan akun pengguna CV. Rahayu</p>
+    <div style="margin-bottom:14px;">
       <label>Username</label>
       <input type="text" id="loginUser" placeholder="Masukkan username" autocomplete="username" />
     </div>
-    <div style="margin-bottom:16px;">
-      <label>Password / PIN</label>
+    <div style="margin-bottom:18px;">
+      <label>PIN / Password</label>
       <input type="password" id="loginPin" placeholder="Masukkan PIN" inputmode="numeric" onkeydown="if(event.key==='Enter') doLogin()" />
     </div>
     <button class="btn-primary" style="width:100%;" id="btnLogin" onclick="doLogin()">Masuk</button>
@@ -338,262 +432,259 @@ button.btn-secondary,.btn-secondary{border-radius:9px!important}
       </nav>
       <div class="rahayu-sidebar-foot">CV. RAHAYU<br>Kelola usaha lebih rapi.</div>
     </aside>
+
     <div class="rahayu-main">
-    <!-- Filter Tahun & Refresh -->
-    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <label style="margin:0;">Tahun Buku:</label>
-        <select id="filterTahun" style="width:auto;" onchange="loadDashboard()">
-          <option value="2026">2026</option>
-          <option value="2027">2027</option>
-          <option value="2028">2028</option>
-          <option value="2029">2029</option>
-          <option value="2030">2030</option>
-        </select>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn-secondary" onclick="loadDashboard()">Segarkan Data</button>
-      </div>
-    </div>
-
-    <!-- DASHBOARD RINGKAS -->
-    <section id="executiveDashboard" class="dashboard-section">
-      <div class="dashboard-heading">
-        <div>
-          <div class="eyebrow">RINGKASAN USAHA</div>
-          <h2>Dashboard CV. Rahayu</h2>
-          <p>Ikhtisar pembukuan dan operasional berdasarkan data Google Sheets.</p>
-        </div>
-        <div class="dashboard-period" id="dashboardPeriod">Tahun buku 2026</div>
-      </div>
-      <div class="kpi-grid" id="kpiGrid"></div>
-      <div class="dashboard-lower">
-        <div class="card chart-card">
-          <div class="panel-heading">
-            <div><h3 id="chartTitle">Tren Bulanan</h3><p>Perbandingan aktivitas setiap bulan.</p></div>
-            <span class="panel-mark">12 BULAN</span>
-          </div>
-          <div id="monthlyChart" class="monthly-chart"></div>
-        </div>
-        <div class="card stock-card">
-          <div class="panel-heading">
-            <div><h3>Arus Stok Beras</h3><p>Mengikuti rekap operasional dari server.</p></div>
-            <span class="stock-icon">▤</span>
-          </div>
-          <div class="stock-total">
-            <span>Saldo bawon tersisa</span>
-            <strong id="stockBalance">0 Kg</strong>
-          </div>
-          <div class="stock-stats">
-            <div><span>Bawon diterima</span><strong id="stockIn">0 Kg</strong></div>
-            <div><span>Jual beras</span><strong id="stockSold">0 Kg</strong></div>
-          </div>
-          <p class="stock-note">Saldo ditampilkan sesuai nilai “Sisa Bawon” pada rekap bulanan sistem lama. Transaksi Beras Keluar tetap tercatat pada riwayat dan tidak mengubah rumus lama.</p>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- NAVIGATION TABS -->
-    <div class="tabs">
-      <button class="tab-btn active" id="tabBtnTrx" onclick="switchTab('trx')">Transaksi Harian</button>
-      <button class="tab-btn" id="tabBtnBulan" onclick="switchTab('bulan')">Rekap Bulanan</button>
-      <button class="tab-btn hidden" id="tabBtnTahun" onclick="switchTab('tahun')">Rekap Tahunan</button>
-    </div>
-
-    <!-- TAB 1: TRANSAKSI HARIAN -->
-    <div id="tabTrx">
-      <!-- Form Input (Hanya Admin & Operator) -->
-      <div id="formInputCard" class="card">
-        <h2>Input Transaksi Harian</h2>
-        <div class="grid-3">
-          <div>
-            <label>Tanggal</label>
-            <input type="date" id="trxTanggal" />
-          </div>
-          <div>
-            <label>Kategori</label>
-            <select id="trxKategori" onchange="adjustFormFields()">
-              <option value="Bawon">Bawon (Upah Giling Kg)</option>
-              <option value="Jual Beras">Jual Beras</option>
-              <option value="Beras Keluar">Beras Keluar</option>
-              <option value="Uang Keluar">Uang Keluar</option>
-              <option value="Biaya Operasi (BO)">Biaya Operasi (BO)</option>
-              <option value="Biaya Perawatan (Service)">Biaya Perawatan (Service)</option>
-              <option value="Rokok">Rokok</option>
-            </select>
-          </div>
-          <div>
-            <label>Pihak / Keterangan</label>
-            <select id="trxPihak">
-              <option value="Petani">Petani</option>
-              <option value="Pembeli">Pembeli</option>
-              <option value="PKD (Pakde)">PKD (Pakde)</option>
-              <option value="MJB (Mujib)">MJB (Mujib)</option>
-              <option value="Gendon">Gendon</option>
-              <option value="Topa">Topa</option>
-              <option value="Umum">Umum</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid-3" style="margin-top:12px;">
-          <div id="wrapKg">
-            <label>Berat (Kg)</label>
-            <input type="number" id="trxKg" placeholder="0" step="0.1" oninput="autoCalcNominal()" />
-          </div>
-          <div id="wrapHarga">
-            <label>Harga Beras (Rp/Kg)</label>
-            <input type="number" id="trxHarga" placeholder="11000" oninput="autoCalcNominal()" />
-          </div>
-          <div id="wrapNominal">
-            <label>Nominal (Rp)</label>
-            <input type="number" id="trxNominal" placeholder="0" />
-          </div>
-        </div>
-
-        <div style="margin-top:12px;">
-          <label>Catatan Tambahan (Opsional)</label>
-          <input type="text" id="trxKet" placeholder="Contoh: Solar, karung, nama petani, dll." />
-        </div>
-
-        <div id="infoOwnerRule" class="alert alert-info hidden" style="margin-top:12px; margin-bottom:0;">
-          <strong>Info Otomatis:</strong> Pengambilan uang oleh Owner (PKD / MJB) otomatis dicatat berpasangan (imbang) untuk kedua owner.
-        </div>
-
-        <div style="margin-top:14px; text-align:right;">
-          <button class="btn-primary" id="btnSimpanTrx" onclick="submitTransaksi()">Simpan Transaksi</button>
-        </div>
-      </div>
-
-      <!-- Tabel Riwayat Transaksi -->
-      <div class="card">
-        <div class="history-heading">
-          <h2>Riwayat Transaksi Harian (<span id="lblTahunTrx">2026</span>)</h2>
-          <div class="history-actions">
-            <button class="btn-secondary" type="button" onclick="exportTransaksiCSV()">Ekspor CSV</button>
-            <button class="btn-secondary" type="button" onclick="window.print()">Cetak</button>
-          </div>
-        </div>
-        <div class="filter-toolbar">
-          <input id="filterTrxSearch" type="search" placeholder="Cari pihak, catatan, kategori..." oninput="applyTransactionFilters()" aria-label="Cari transaksi">
-          <select id="filterTrxKategori" onchange="applyTransactionFilters()" aria-label="Filter kategori">
-            <option value="">Semua kategori</option>
-            <option value="Bawon">Bawon</option><option value="Jual Beras">Jual Beras</option>
-            <option value="Beras Keluar">Beras Keluar</option><option value="Uang Keluar">Uang Keluar</option>
-            <option value="Biaya Operasi (BO)">Biaya Operasi (BO)</option>
-            <option value="Biaya Perawatan (Service)">Biaya Perawatan (Service)</option><option value="Rokok">Rokok</option>
+      <!-- Filter Tahun & Refresh -->
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <label style="margin:0;">Tahun Buku:</label>
+          <select id="filterTahun" style="width:auto;" onchange="loadDashboard()">
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
           </select>
-          <input id="filterTrxDate" type="date" onchange="applyTransactionFilters()" aria-label="Filter tanggal">
-          <button class="btn-secondary" type="button" onclick="clearTransactionFilters()">Reset</button>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Tanggal</th>
-                <th>Kategori</th>
-                <th>Pihak</th>
-                <th>Catatan</th>
-                <th class="num">Berat (Kg)</th>
-                <th class="num">Harga</th>
-                <th class="num">Nominal</th>
-                <th>Input Oleh</th>
-                <th id="thAksi">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyTrx"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 2: REKAP BULANAN -->
-    <div id="tabBulan" class="hidden">
-      <!-- Ringkasan Operator (Gendon & Topa) -->
-      <div id="operatorBulanView" class="card hidden">
-        <h2>Rekap Operasional & Hak Upah Karyawan (<span id="lblTahunOp">2026</span>)</h2>
-        <p style="font-size:0.83rem; color:var(--muted); margin-top:0;">
-          Gaji Tetap (15 Kg/orang) + 50% porsi Gaji Perbawon (20% dari total nilai Bawon bulan berjalan).
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Bulan</th>
-                <th class="num">Total Bawon (Kg)</th>
-                <th class="num">Patokan Harga</th>
-                <th class="num">Gaji Tetap (Total)</th>
-                <th class="num">Gaji Perbawon (Total)</th>
-                <th class="num">Estimasi Hak / Orang</th>
-                <th class="num">Jual Beras (Kg)</th>
-                <th class="num">Sisa Bawon (Kg)</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyBulanOp"></tbody>
-          </table>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary" onclick="loadDashboard()">Segarkan Data</button>
         </div>
       </div>
 
-      <!-- Ringkasan Lengkap Admin & Owner (Pakde & Mujib) -->
-      <div id="fullBulanView" class="card hidden">
-        <h2>Rekap Bulanan & Laba Bagi Hasil (<span id="lblTahunFull">2026</span>)</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Bulan</th>
-                <th class="num">Bawon (Kg)</th>
-                <th class="num">Harga Beras</th>
-                <th class="num">Masuk (Rp)</th>
-                <th class="num">Gaji Tetap</th>
-                <th class="num">Rokok</th>
-                <th class="num">Gaji Perbawon</th>
-                <th class="num">BO</th>
-                <th class="num">Service</th>
-                <th class="num">Uang Keluar</th>
-                <th class="num">Beras PKD (x2)</th>
-                <th class="num">Beras MJB</th>
-                <th class="num">Total Keluar</th>
-                <th class="num">Selisih</th>
-                <th class="num">Laba / Owner</th>
-                <th class="num">Jual (Kg)</th>
-                <th class="num">Sisa Bawon</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyBulanFull"></tbody>
-          </table>
+      <!-- DASHBOARD RINGKAS -->
+      <section id="executiveDashboard" class="dashboard-section">
+        <div class="dashboard-heading">
+          <div>
+            <div class="eyebrow">RINGKASAN USAHA</div>
+            <h2>Dashboard CV. Rahayu</h2>
+            <p>Ikhtisar pembukuan dan operasional berdasarkan data Google Sheets.</p>
+          </div>
+          <div class="dashboard-period" id="dashboardPeriod">Tahun buku 2026</div>
         </div>
-      </div>
-    </div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="dashboard-lower">
+          <div class="card chart-card">
+            <div class="panel-heading">
+              <div><h3 id="chartTitle">Tren Bulanan</h3><p>Perbandingan aktivitas setiap bulan.</p></div>
+              <span class="panel-mark">12 BULAN</span>
+            </div>
+            <div id="monthlyChart" class="monthly-chart"></div>
+          </div>
+          <div class="card stock-card">
+            <div class="panel-heading">
+              <div><h3>Arus Stok Beras</h3><p>Mengikuti rekap operasional dari server.</p></div>
+              <span class="stock-icon">▤</span>
+            </div>
+            <div class="stock-total">
+              <span>Saldo bawon tersisa</span>
+              <strong id="stockBalance">0 Kg</strong>
+            </div>
+            <div class="stock-stats">
+              <div><span>Bawon diterima</span><strong id="stockIn">0 Kg</strong></div>
+              <div><span>Jual beras</span><strong id="stockSold">0 Kg</strong></div>
+            </div>
+            <p class="stock-note">Saldo ditampilkan sesuai nilai “Sisa Bawon” pada rekap bulanan sistem lama. Transaksi Beras Keluar tetap tercatat pada riwayat dan tidak mengubah rumus lama.</p>
+          </div>
+        </div>
+      </section>
 
-    <!-- TAB 3: REKAP TAHUNAN (Hanya Admin & Owner) -->
-    <div id="tabTahun" class="hidden">
-      <div class="card">
-        <h2>Rekapitulasi Jangka Panjang (2026 – 2030)</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Tahun</th>
-                <th class="num">Total Bawon (Kg)</th>
-                <th class="num">Pemasukan (Rp)</th>
-                <th class="num">Pengeluaran (Rp)</th>
-                <th class="num">Total Selisih (Rp)</th>
-                <th class="num">Laba Per Owner (Rp)</th>
-                <th class="num">Sisa Bawon (Kg)</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyTahun"></tbody>
-          </table>
+      <!-- NAVIGATION TABS -->
+      <div class="tabs">
+        <button class="tab-btn active" id="tabBtnTrx" onclick="switchTab('trx')">Transaksi Harian</button>
+        <button class="tab-btn" id="tabBtnBulan" onclick="switchTab('bulan')">Rekap Bulanan</button>
+        <button class="tab-btn hidden" id="tabBtnTahun" onclick="switchTab('tahun')">Rekap Tahunan</button>
+      </div>
+
+      <!-- TAB 1: TRANSAKSI HARIAN -->
+      <div id="tabTrx">
+        <div id="formInputCard" class="card" style="border-top: 4px solid #1d8549;">
+          <h2>Input Transaksi Harian</h2>
+          <div class="grid-3">
+            <div>
+              <label>Tanggal</label>
+              <input type="date" id="trxTanggal" />
+            </div>
+            <div>
+              <label>Kategori</label>
+              <select id="trxKategori" onchange="adjustFormFields()">
+                <option value="Bawon">Bawon (Upah Giling Kg)</option>
+                <option value="Jual Beras">Jual Beras</option>
+                <option value="Beras Keluar">Beras Keluar</option>
+                <option value="Uang Keluar">Uang Keluar</option>
+                <option value="Biaya Operasi (BO)">Biaya Operasi (BO)</option>
+                <option value="Biaya Perawatan (Service)">Biaya Perawatan (Service)</option>
+                <option value="Rokok">Rokok</option>
+              </select>
+            </div>
+            <div>
+              <label>Pihak / Keterangan</label>
+              <select id="trxPihak">
+                <option value="Petani">Petani</option>
+                <option value="Pembeli">Pembeli</option>
+                <option value="PKD (Pakde)">PKD (Pakde)</option>
+                <option value="MJB (Mujib)">MJB (Mujib)</option>
+                <option value="Gendon">Gendon</option>
+                <option value="Topa">Topa</option>
+                <option value="Umum">Umum</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top:12px;">
+            <div id="wrapKg">
+              <label>Berat (Kg)</label>
+              <input type="number" id="trxKg" placeholder="0" step="0.1" oninput="autoCalcNominal()" />
+            </div>
+            <div id="wrapHarga">
+              <label>Harga Beras (Rp/Kg)</label>
+              <input type="number" id="trxHarga" placeholder="11000" oninput="autoCalcNominal()" />
+            </div>
+            <div id="wrapNominal">
+              <label>Nominal (Rp)</label>
+              <input type="number" id="trxNominal" placeholder="0" />
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label>Catatan Tambahan (Opsional)</label>
+            <input type="text" id="trxKet" placeholder="Contoh: Solar, karung, nama petani, dll." />
+          </div>
+
+          <div id="infoOwnerRule" class="alert alert-info hidden" style="margin-top:12px; margin-bottom:0;">
+            <strong>Info Otomatis:</strong> Pengambilan uang oleh Owner (PKD / MJB) otomatis dicatat berpasangan (imbang) untuk kedua owner.
+          </div>
+
+          <div style="margin-top:14px; text-align:right;">
+            <button class="btn-primary" id="btnSimpanTrx" style="min-width:190px;" onclick="submitTransaksi()">Simpan Transaksi</button>
+          </div>
+        </div>
+
+        <!-- Tabel Riwayat Transaksi -->
+        <div class="card">
+          <div class="history-heading">
+            <h2>Riwayat Transaksi Harian (<span id="lblTahunTrx">2026</span>)</h2>
+            <div class="history-actions">
+              <button class="btn-secondary" type="button" onclick="exportTransaksiCSV()">Ekspor CSV</button>
+              <button class="btn-secondary" type="button" onclick="window.print()">Cetak</button>
+            </div>
+          </div>
+          <div class="filter-toolbar">
+            <input id="filterTrxSearch" type="search" placeholder="Cari pihak, catatan, kategori..." oninput="applyTransactionFilters()" aria-label="Cari transaksi">
+            <select id="filterTrxKategori" onchange="applyTransactionFilters()" aria-label="Filter kategori">
+              <option value="">Semua kategori</option>
+              <option value="Bawon">Bawon</option><option value="Jual Beras">Jual Beras</option>
+              <option value="Beras Keluar">Beras Keluar</option><option value="Uang Keluar">Uang Keluar</option>
+              <option value="Biaya Operasi (BO)">Biaya Operasi (BO)</option>
+              <option value="Biaya Perawatan (Service)">Biaya Perawatan (Service)</option><option value="Rokok">Rokok</option>
+            </select>
+            <input id="filterTrxDate" type="date" onchange="applyTransactionFilters()" aria-label="Filter tanggal">
+            <button class="btn-secondary" type="button" onclick="clearTransactionFilters()">Reset</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Kategori</th>
+                  <th>Pihak</th>
+                  <th>Catatan</th>
+                  <th class="num">Berat (Kg)</th>
+                  <th class="num">Harga</th>
+                  <th class="num">Nominal</th>
+                  <th>Input Oleh</th>
+                  <th id="thAksi">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyTrx"></tbody>
+            </table>
+          </div>
         </div>
       </div>
-    </div>
+
+      <!-- TAB 2: REKAP BULANAN -->
+      <div id="tabBulan" class="hidden">
+        <div id="operatorBulanView" class="card hidden">
+          <h2>Rekap Operasional & Hak Upah Karyawan (<span id="lblTahunOp">2026</span>)</h2>
+          <p style="font-size:0.83rem; color:var(--muted); margin-top:0;">
+            Gaji Tetap (15 Kg/orang) + 50% porsi Gaji Perbawon (20% dari total nilai Bawon bulan berjalan).
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bulan</th>
+                  <th class="num">Total Bawon (Kg)</th>
+                  <th class="num">Patokan Harga</th>
+                  <th class="num">Gaji Tetap (Total)</th>
+                  <th class="num">Gaji Perbawon (Total)</th>
+                  <th class="num">Estimasi Hak / Orang</th>
+                  <th class="num">Jual Beras (Kg)</th>
+                  <th class="num">Sisa Bawon (Kg)</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyBulanOp"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="fullBulanView" class="card hidden">
+          <h2>Rekap Bulanan & Laba Bagi Hasil (<span id="lblTahunFull">2026</span>)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bulan</th>
+                  <th class="num">Bawon (Kg)</th>
+                  <th class="num">Harga Beras</th>
+                  <th class="num">Masuk (Rp)</th>
+                  <th class="num">Gaji Tetap</th>
+                  <th class="num">Rokok</th>
+                  <th class="num">Gaji Perbawon</th>
+                  <th class="num">BO</th>
+                  <th class="num">Service</th>
+                  <th class="num">Uang Keluar</th>
+                  <th class="num">Beras PKD (x2)</th>
+                  <th class="num">Beras MJB</th>
+                  <th class="num">Total Keluar</th>
+                  <th class="num">Selisih</th>
+                  <th class="num">Laba / Owner</th>
+                  <th class="num">Jual (Kg)</th>
+                  <th class="num">Sisa Bawon</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyBulanFull"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: REKAP TAHUNAN -->
+      <div id="tabTahun" class="hidden">
+        <div class="card">
+          <h2>Rekapitulasi Jangka Panjang (2026 – 2030)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tahun</th>
+                  <th class="num">Total Bawon (Kg)</th>
+                  <th class="num">Pemasukan (Rp)</th>
+                  <th class="num">Pengeluaran (Rp)</th>
+                  <th class="num">Total Selisih (Rp)</th>
+                  <th class="num">Laba Per Owner (Rp)</th>
+                  <th class="num">Sisa Bawon (Kg)</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyTahun"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- MODAL EDIT TRANSAKSI (Admin & Operator) -->
+<!-- MODAL EDIT TRANSAKSI -->
 <div id="editModal" class="modal-backdrop hidden">
   <div class="modal">
     <h2 style="margin-top:0; color:var(--primary);">Edit Transaksi</h2>
@@ -661,10 +752,8 @@ button.btn-secondary,.btn-secondary{border-radius:9px!important}
   let currentUser = null;
   let currentPermissions = { canAdd: false, canEdit: false, canDelete: false };
   let cachedTransaksi = [];
-  let visibleTransaksi = [];
   let cachedRekapBulanan = [];
 
-  // Inisialisasi saat halaman dibuka
   window.addEventListener('DOMContentLoaded', () => {
     document.getElementById('trxTanggal').value = new Date().toISOString().slice(0, 10);
 
@@ -723,12 +812,14 @@ button.btn-secondary,.btn-secondary{border-radius:9px!important}
   function logout() {
     localStorage.removeItem(STORAGE_KEY_AUTH);
     currentUser = null;
+    document.body.classList.remove('logged-in');
     document.getElementById('appView').classList.add('hidden');
     document.getElementById('userHeaderInfo').classList.add('hidden');
     document.getElementById('loginView').classList.remove('hidden');
   }
 
   function showApp() {
+    document.body.classList.add('logged-in');
     document.getElementById('loginView').classList.add('hidden');
     document.getElementById('appView').classList.remove('hidden');
     document.getElementById('userHeaderInfo').classList.remove('hidden');
@@ -746,17 +837,16 @@ button.btn-secondary,.btn-secondary{border-radius:9px!important}
     loadDashboard();
   }
 
-
   function rahayuNavigate(menu) {
     document.querySelectorAll('.rahayu-nav button').forEach(b => b.classList.toggle('active', b.dataset.rahayu === menu));
     if (menu === 'dashboard') {
       switchTab('trx');
-      window.scrollTo({top: 0, behavior: 'smooth'});
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     if (menu === 'laporan') {
       switchTab('bulan');
-      document.getElementById('tabBulan').scrollIntoView({behavior:'smooth', block:'start'});
+      document.getElementById('tabBulan').scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
     switchTab('trx');
@@ -766,7 +856,7 @@ button.btn-secondary,.btn-secondary{border-radius:9px!important}
     if (menu === 'jual') kategori.value = 'Jual Beras';
     if (menu === 'keluar') kategori.value = 'Uang Keluar';
     adjustFormFields();
-    document.getElementById('formInputCard').scrollIntoView({behavior:'smooth', block:'start'});
+    document.getElementById('formInputCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function switchTab(tab) {
@@ -963,11 +1053,11 @@ button.btn-secondary,.btn-secondary{border-radius:9px!important}
     document.getElementById('monthlyChart').innerHTML = rows.length ? rows.map(r => {
       const a = Number(isOperator ? r.totalBawonKg : r.masukRp) || 0;
       const b = Number(isOperator ? r.jualBerasKg : r.totalKeluarRp) || 0;
-      const label = String(r.bulanTahun || '').split(' ')[0].slice(0,3);
+      const label = String(r.bulanTahun || '').split(' ')[0].slice(0, 3);
       const fmt = v => isOperator ? kg(v) : rp(v);
       return `<div class="chart-row"><span>${label}</span><div class="chart-bars">
-        <div class="chart-track"><div class="chart-bar" style="width:${Math.max(0,a/maxValue*100)}%"></div></div>
-        <div class="chart-track"><div class="chart-bar secondary" style="width:${Math.max(0,b/maxValue*100)}%"></div></div>
+        <div class="chart-track"><div class="chart-bar" style="width:${Math.max(0, a / maxValue * 100)}%"></div></div>
+        <div class="chart-track"><div class="chart-bar secondary" style="width:${Math.max(0, b / maxValue * 100)}%"></div></div>
       </div><span class="chart-value">${fmt(a)}<br>${fmt(b)}</span></div>`;
     }).join('') : '<p style="color:var(--muted);font-size:.82rem">Belum ada data rekap untuk tahun ini.</p>';
 
@@ -981,7 +1071,7 @@ button.btn-secondary,.btn-secondary{border-radius:9px!important}
     const kategori = document.getElementById('filterTrxKategori').value;
     const tanggal = document.getElementById('filterTrxDate').value;
     const filtered = cachedTransaksi.filter(t => {
-      const haystack = [t.kategori,t.pihak,t.keterangan,t.diinputOleh,t.tanggal].join(' ').toLowerCase();
+      const haystack = [t.kategori, t.pihak, t.keterangan, t.diinputOleh, t.tanggal].join(' ').toLowerCase();
       return (!q || haystack.includes(q)) && (!kategori || t.kategori === kategori) && (!tanggal || t.tanggal === tanggal);
     });
     renderTransaksi(filtered);
@@ -997,16 +1087,21 @@ button.btn-secondary,.btn-secondary{border-radius:9px!important}
   function exportTransaksiCSV() {
     const rows = Array.from(document.querySelectorAll('#tbodyTrx tr')).filter(tr => tr.children.length > 1);
     if (!rows.length || (rows.length === 1 && rows[0].innerText.includes('Belum ada transaksi'))) {
-      alert('Tidak ada transaksi untuk diekspor.'); return;
+      alert('Tidak ada transaksi untuk diekspor.');
+      return;
     }
-    const headers = ['Tanggal','Kategori','Pihak','Catatan','Berat (Kg)','Harga','Nominal','Input Oleh'];
-    const csvRows = [headers, ...rows.map(tr => Array.from(tr.children).slice(0,8).map(td => td.innerText.trim()))];
-    const csv = '\ufeff' + csvRows.map(row => row.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(';')).join('\r\n');
-    const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    const headers = ['Tanggal', 'Kategori', 'Pihak', 'Catatan', 'Berat (Kg)', 'Harga', 'Nominal', 'Input Oleh'];
+    const csvRows = [headers, ...rows.map(tr => Array.from(tr.children).slice(0, 8).map(td => td.innerText.trim()))];
+    const csv = '\ufeff' + csvRows.map(row => row.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = 'Transaksi_CV_Rahayu_' + document.getElementById('filterTahun').value + '.csv';
-    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    a.href = url;
+    a.download = 'Transaksi_CV_Rahayu_' + document.getElementById('filterTahun').value + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
   }
 
   function renderTransaksi(list) {
